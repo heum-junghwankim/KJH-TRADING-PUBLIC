@@ -9,7 +9,7 @@ KRX OpenAPI 로 일별 시세를 받아 `ind_daily` · `ind_weekly` DuckDB 표�
 ```bash
 python3.10 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest research/db/tests -q      # 206 passed, 3 skipped 안팎이면 정상
+.venv/bin/python -m pytest research/db/tests -q      # 213 passed, 1 skipped 안팎이면 정상
 ```
 
 ## 1. KRX OpenAPI 가입 · 인증키 · 서비스 신청
@@ -89,7 +89,7 @@ IND_END   = '2026-12-08'   # ind_* 저장 마지막 날  ← 갱신할 때 수�
 
 - `fetch_krx.py` 는 멱등입니다. 이미 받은 월 파일은 건너뛰고, 오류가 난 달만 다음 실행에서 다시 받습니다. 옵션: `--start YYYY-MM-DD` · `--end YYYY-MM-DD` · `--force`(재수집) · `--threads N` · `--delay 초`. 접속 차단(HTTP 403)이 계속되면 `--threads 1 --delay 1.0` 이상으로 천천히.
 - 키가 없거나 서비스 신청이 승인되기 전이면 `krx key 없음` 또는 HTTP 401/403 오류가 납니다(2절 · 1절 3번).
-- **ETF 단계(2번)**: 지수 대용 ETF 의 거래량은 원래 TradingView 채록 기준표(`research/db/ref/etf_tv_volume.csv`)를 우선 쓰는데 이 저장소에는 파일이 없습니다. 파일이 없으면 2 · 3번은 경고 1줄(`[경고] ETF TV 거래량 기준표 없음 ...`)을 내고 **Daum 거래량(2026-09-14 이후) · Yahoo 거래량(그 이전 · Daum 결측일)** 으로 대체해 그대로 진행합니다(KRX 인증키 불필요, 측정 소요 약 3초). 원천 파일 `vol_source` 열에 `daum` / `yahoo` 가 기록되고, 끝 줄의 `tv_ref 거래량 봉 0` 이 대체 경로라는 표시입니다. ETF 의 거래량 계열 열은 TradingView 와 다를 수 있고(측정치 · 영향 열은 [`README.md`](../README.md) 한계 절), 시장 국면용 R2 추세(`trend_l_dir` 등, 종가 · ATR 만 사용)는 영향이 없습니다. 기준표 파일이 **있는데 형식이 틀리면** 대체하지 않고 `SourceError` 로 멈춥니다.
+- **ETF 단계(2번)**: 지수 대용 ETF 의 거래량은 원래 TradingView 채록 기준표(`research/db/ref/etf_tv_volume.csv`)를 우선 쓰는데 이 저장소에는 파일이 없습니다. 파일이 없으면 2 · 3번은 경고 1줄(`[경고] ETF TV 거래량 기준표 없음 ...`)을 내고 **Daum 거래량(2026-09-14 이후) · Yahoo 거래량(그 이전 · Daum 결측일)** 으로 대체해 그대로 진행합니다(`fetch_etf.py` 단계는 KRX 인증키가 필요 없고 측정 소요 약 3초입니다. `fetch_krx.py` 는 인증키가 필요합니다). 원천 파일 `vol_source` 열에 `daum` / `yahoo` 가 기록되고, 끝 줄의 `tv_ref 거래량 봉 0` 이 대체 경로라는 표시입니다. ETF 의 거래량 계열 열은 TradingView 와 다를 수 있고(측정치 · 영향 열은 [`README.md`](../README.md) 한계 절), 시장 국면용 R2 추세(`trend_l_dir` 등, 종가 · ATR 만 사용)는 영향이 없습니다. 기준표 파일이 **있는데 형식이 틀리면** 대체하지 않고 `SourceError` 로 멈춥니다.
 - ETF 원천은 NAVER 최근 3,000 거래일 한도 때문에 처음 수집하면 069500 은 2014-09, 229200 은 2015-10(상장) 부터 들어갑니다(이전 날짜는 기존 원천 파일이 있을 때만 유지). `RAW_START`(2010-01-04) 보다 짧으므로 누적형 열(OBV · 앵커 VWAP 등)은 TradingView 와 다를 수 있습니다.
 - 부분 빌드(시험용): `.venv/bin/python research/db/build.py --tickers 005930,035420 --out /tmp/x.duckdb` — 단, 원천이 `RAW_START` 부터 충분히 쌓여 있어야 합니다.
 
@@ -153,6 +153,7 @@ KRX OpenAPI 는 **기준일 데이터를 다음 영업일에 게시**합니다(�
 | 최신일이 비어 있음 | 6절. 다음 영업일에 게시됨 |
 | `[경고] ETF TV 거래량 기준표 없음` | 정상(이 저장소 기본). ETF 거래량을 Daum · Yahoo 값으로 대체하고 계속 진행합니다(5절) |
 | `SourceError: ETF TV 기준표 ...` (열 · 값 · 날짜 이상) | 기준표 파일을 직접 두었는데 형식이 틀림. 열 `ticker,tf,date,volume,source,captured` · `source=tradingview` 확인, 또는 파일을 치우면 대체 경로로 진행 |
+| ETF 기준표를 추가하거나 제거한 뒤 일봉 · 주봉 출처가 섞임 | 일봉 덮어쓰기는 `fetch_etf.py`, 주봉은 `build.py` 단계에서 적용됨. `fetch_etf.py` → `build.py` 를 순서대로 다시 실행 |
 | `build.py` 가 `IndexError` (universe) | 원천이 `RAW_START` 부터 충분히 쌓이지 않음. 전체 기간 수집을 끝낸 뒤 실행 |
 | `pytest` 에서 Pine 출처 줄 오류 | `.pine` 파일을 고쳐 줄이 밀림. 줄 수를 유지하거나 열 사전 출처 줄 갱신([`research/db/README.md`](../research/db/README.md)) |
 | `pytest` 에서 README 열 사전 불일치 | `.venv/bin/python research/db/schema.py --sync-readme` 와 `.venv/bin/python research/db/ind_num.py --sync-readme` |
