@@ -327,6 +327,9 @@ UPDCOLS_20261209_TOUCH = ('vrvp50_touch', 'vrvp100_touch', 'vrvp200_touch')
 # 2026-12-09 셋째 적재 대상(--ind-updcols, 변경 2026-12-09: "우선 DB화하자. 레거시 추세와 뉴 추세 모두 저장"): 추세 확인 R2 9열 — 표 끝 추가(새 경로 없음).
 #   레거시 trend_*_pct · _bars · _state 9열은 보호 열(값 불변 — 해시 대조).
 UPDCOLS_20261209_TRENDR2 = ('trend_s_ret', 'trend_s_z', 'trend_s_dir', 'trend_m_ret', 'trend_m_z', 'trend_m_dir', 'trend_l_ret', 'trend_l_z', 'trend_l_dir')
+# 2026-12-10 적재 대상(--ind-updcols, 변경 2026-12-10: 추세 확인 지속 봉 · 초장기추세(200) DB 동기화): 초장기 R2 3열 + 지속 봉 4열 — 표 끝 추가(새 경로 없음).
+#   기존 87열(R2 9열 · 레거시 추세 9열 포함)은 보호 열(값 불변 — 해시 대조).
+UPDCOLS_20261210_TRENDRUN = ('trend_xl_ret', 'trend_xl_z', 'trend_xl_dir', 'trend_s_run', 'trend_m_run', 'trend_l_run', 'trend_xl_run')
 
 
 def _parse_dropcols(spec_str):
@@ -622,7 +625,8 @@ def _load_updcols(a, T, cand, t0, cpu0):
                   'build.py --ind-updcols' + (' --ind-dropcols' if drop else '') + f' — 교체 {upd} · 추가 {add} · 삭제 {drop}'
                   + (' (변경 2026-12-09: stoch_wave · 지지·저항 임계가 VRVP 기준 전환)' if set(add) & set(UPDCOLS_20261209) or drop else '')
                   + (' (변경 2026-12-09: 지지/저항 임계가 행 배경색 DB화 — VRVP 값 칸 배경 3열)' if set(tgt) & set(UPDCOLS_20261209_TOUCH) else '')
-                  + (' (변경 2026-12-09: 레거시 · 뉴 추세 모두 저장 — 추세 확인 R2 9열)' if set(tgt) & set(UPDCOLS_20261209_TRENDR2) else ''))
+                  + (' (변경 2026-12-09: 레거시 · 뉴 추세 모두 저장 — 추세 확인 R2 9열)' if set(tgt) & set(UPDCOLS_20261209_TRENDR2) else '')
+                  + (' (변경 2026-12-10: 추세 확인 지속 봉 · 초장기추세(200) — R2 7열)' if set(tgt) & set(UPDCOLS_20261210_TRENDRUN) else ''))
         # (구) ind_updcols_source 는 항상 2026-12-04 문구 — 2026-12-09 부터 실행 내용에 맞춰 기록
         if a.allow_drift:
             mv['ind_updcols_allow_drift'] = True
@@ -674,7 +678,8 @@ def main():
     ap.add_argument('--ind-updcols', default='', metavar='COLS',
                     help='본 DB 의 ind_* 에서 쉼표 구분 열만 교체(이미 있는 열 = 값 교체, 없는 열 = 표 끝 추가). 그 밖의 열 · 행 불변, 보호 열 해시 확인 후 한 트랜잭션. '
                          '--backup 필수(변경 2026-12-04: RSI · MACD DB 동기화). 2026-12-04 대상: ' + ','.join(UPDCOLS_20261204)
-                         + ' · 2026-12-09 VRVP 배경 대상: ' + ','.join(UPDCOLS_20261209_TOUCH))
+                         + ' · 2026-12-09 VRVP 배경 대상: ' + ','.join(UPDCOLS_20261209_TOUCH)
+                         + ' · 2026-12-10 추세 지속 봉 · 초장기 대상: ' + ','.join(UPDCOLS_20261210_TRENDRUN))
     ap.add_argument('--ind-dropcols', default='', metavar='COLS',
                     help='본 DB 의 ind_* 에서 열 사전에서 폐지된 열(쉼표 구분)을 DROP. --backup 필수, 남은 열 해시 · 열 순서(= 열 사전) 확인 후 한 트랜잭션. '
                          '단독이면 재계산 없음, --ind-updcols 와 함께면 같은 백업 · 같은 트랜잭션(변경 2026-12-09). 2026-12-09 대상: ' + ','.join(DROPCOLS_20261209))

@@ -153,7 +153,7 @@ def test_column_dictionary_stoch_wave_tail():
     # (구) assert IN.names()[IN.names().index('stoch_wave') + 1:] == [VRVP 6열] — 변경 2026-12-09: 그 뒤에 VRVP 값 칸 배경 3열(_touch)이 붙음
     # (구) assert IN.names()[IN.names().index('stoch_wave') + 1:] == [VRVP 6열 + 배경 3열] — 변경 2026-12-09: 그 뒤에 추세 확인 R2 9열이 붙음
     assert IN.names()[IN.names().index('stoch_wave') + 1:] == ['vrvp50_pos', 'vrvp50_poc_pct', 'vrvp100_pos', 'vrvp100_poc_pct', 'vrvp200_pos', 'vrvp200_poc_pct',
-                                                               'vrvp50_touch', 'vrvp100_touch', 'vrvp200_touch'] + ['trend_s_ret', 'trend_s_z', 'trend_s_dir', 'trend_m_ret', 'trend_m_z', 'trend_m_dir', 'trend_l_ret', 'trend_l_z', 'trend_l_dir']
+                                                               'vrvp50_touch', 'vrvp100_touch', 'vrvp200_touch'] + ['trend_s_ret', 'trend_s_z', 'trend_s_dir', 'trend_m_ret', 'trend_m_z', 'trend_m_dir', 'trend_l_ret', 'trend_l_z', 'trend_l_dir'] + ['trend_xl_ret', 'trend_xl_z', 'trend_xl_dir', 'trend_s_run', 'trend_m_run', 'trend_l_run', 'trend_xl_run']   # (구) R2 9열에서 끝 — 변경 2026-12-10: 지속 봉 · 초장기 7열이 붙음
     assert col['stoch_wave'][0] == 'TINYINT'
     assert col['stoch_wave'][2] == ('TRIPLE-STOCH/triple-stochastic-wave.pine', 93, 'title="Bull Wave Background"')
     assert 'DEMA' in col['stoch_wave'][1] and '변경 2026-12-09' in col['stoch_wave'][1]

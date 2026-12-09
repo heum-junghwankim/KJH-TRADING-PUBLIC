@@ -16,6 +16,7 @@ README = os.path.join(REPO, 'research', 'db', 'README.md')
 APPROVED_STATE_COLS = {'sonar_x_dir', 'td_x_dir', 'de_x_dir', 'trend_s_state', 'trend_m_state', 'trend_l_state'}   # 변경 2026-12-01
 APPROVED_STATE_COLS |= {'bbw_squeeze', 'bbw_color'}   # 변경 2026-12-03: BBW 스퀴즈 · 색 상태 열 추가
 APPROVED_STATE_COLS |= {'macd_hist_color'}             # 변경 2026-12-04: RSI · MACD DB 동기화 — MACD 히스토그램 색 상태
+APPROVED_STATE_COLS |= {'trend_xl_dir'}   # 변경 2026-12-10: 초장기추세(200) R2 방향 코드(지속 봉 _run 은 SMALLINT 수치 열이라 해당 없음)
 APPROVED_STATE_COLS |= {'trend_s_dir', 'trend_m_dir', 'trend_l_dir'}   # 변경 2026-12-09: 레거시 · 뉴 추세 모두 저장 — 추세 확인 R2 방향 코드
 
 

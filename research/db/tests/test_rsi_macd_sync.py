@@ -19,7 +19,9 @@ LATER = ['stoch_wave',   # 2026-12-04 이후 열 사전 끝에 붙은 열(변경
          'vrvp50_pos', 'vrvp50_poc_pct', 'vrvp100_pos', 'vrvp100_poc_pct', 'vrvp200_pos', 'vrvp200_poc_pct',   # 변경 2026-12-09: 지지·저항 임계가 VRVP 6열
          'vrvp50_touch', 'vrvp100_touch', 'vrvp200_touch',   # 변경 2026-12-09: 지지/저항 임계가 행 배경색 DB화(VRVP 값 칸 배경 3열)
          # (구) 위 줄 끝 ']' — 변경 2026-12-09: 레거시 · 뉴 추세 모두 저장(추세 확인 R2 9열, tests/test_trend_r2_db.py)
-         'trend_s_ret', 'trend_s_z', 'trend_s_dir', 'trend_m_ret', 'trend_m_z', 'trend_m_dir', 'trend_l_ret', 'trend_l_z', 'trend_l_dir']
+         # (구) 위 줄 끝 ']' — 변경 2026-12-10: 추세 확인 지속 봉 · 초장기추세(200) 7열(tests/test_trend_run_db.py)
+         'trend_s_ret', 'trend_s_z', 'trend_s_dir', 'trend_m_ret', 'trend_m_z', 'trend_m_dir', 'trend_l_ret', 'trend_l_z', 'trend_l_dir',
+         'trend_xl_ret', 'trend_xl_z', 'trend_xl_dir', 'trend_s_run', 'trend_m_run', 'trend_l_run', 'trend_xl_run']
 
 
 @pytest.fixture(autouse=True)

@@ -14,7 +14,7 @@
 2. **테스트** — 키 · 데이터 없이 통과해야 합니다. 실패하면 원인을 사용자에게 보고하고 멈춥니다(마음대로 테스트를 고치거나 끄지 않습니다).
 
    ```bash
-   .venv/bin/python -m pytest research/db/tests -q     # 213 passed, 1 skipped 안팎
+   .venv/bin/python -m pytest research/db/tests -q     # 231 passed, 1 skipped 안팎 (구: 213 passed, 1 skipped)
    ```
 
    skip 1개는 실제 ETF 거래량 기준표 파일이 없어서이며 정상입니다(docs/KRX_DB_LOAD_GUIDE.md 끝 '한계 · 알려진 TODO' 절). 기준표가 없으면 ETF 거래량은 Daum · Yahoo 값으로 대체됩니다.

@@ -233,7 +233,8 @@ def test_column_dictionary_tail_and_ma_removed():
     i = names.index('vrvp50_pos')
     assert names[i:i + 9] == VRVP6 + TOUCH3
     assert names[i - 1] == 'stoch_wave'
-    assert names[i + 9:] == ['trend_s_ret', 'trend_s_z', 'trend_s_dir', 'trend_m_ret', 'trend_m_z', 'trend_m_dir', 'trend_l_ret', 'trend_l_z', 'trend_l_dir']
+    # (구) assert names[i + 9:] == [R2 9열] — 변경 2026-12-10: R2 9열 뒤에 지속 봉 · 초장기 7열이 붙음
+    assert names[i + 9:] == ['trend_s_ret', 'trend_s_z', 'trend_s_dir', 'trend_m_ret', 'trend_m_z', 'trend_m_dir', 'trend_l_ret', 'trend_l_z', 'trend_l_dir'] + ['trend_xl_ret', 'trend_xl_z', 'trend_xl_dir', 'trend_s_run', 'trend_m_run', 'trend_l_run', 'trend_xl_run']
     assert not set(MA6) & set(names)
     col = {n: (t, d, s) for n, t, d, s in IN.COLUMNS}
     for k in VRVP6:

@@ -45,9 +45,10 @@ DB 에 쌓인 지표 값(`ind_daily` · `ind_weekly`)으로 "이런 조건인 �
 
 | 질의에 쓰는 말 | 열 이름 | 값의 뜻 | 문장 조각 예 |
 | --- | --- | --- | --- |
-| 단기 · 중기 · 장기 추세 방향 | `trend_s_dir` · `trend_m_dir` · `trend_l_dir` | +1 상승(z ≥ +0.25) / 0 횡보(그 사이) / −1 하락(z ≤ −0.25). NULL = 미준비 | "장기추세가 상승인 날" |
-| N봉 수익률 | `trend_s_ret` · `trend_m_ret` · `trend_l_ret` | (종가 ÷ N봉 전 종가 − 1) × 100, % | "50봉 수익률이 10% 이상" |
-| 추세 강도 z | `trend_s_z` · `trend_m_z` · `trend_l_z` | (종가 − N봉 전 종가) ÷ (ATR14 × √N) | "단기추세 z 가 +1 이상" |
+| 단기 · 중기 · 장기 추세 방향 | `trend_s_dir` · `trend_m_dir` · `trend_l_dir` · `trend_xl_dir`(초장기, N = 200) | +1 상승(z ≥ +0.25) / 0 횡보(그 사이) / −1 하락(z ≤ −0.25). NULL = 미준비 | "장기추세가 상승인 날" |
+| N봉 수익률 | `trend_s_ret` · `trend_m_ret` · `trend_l_ret` · `trend_xl_ret` | (종가 ÷ N봉 전 종가 − 1) × 100, % | "50봉 수익률이 10% 이상" |
+| 추세 강도 z | `trend_s_z` · `trend_m_z` · `trend_l_z` · `trend_xl_z` | (종가 − N봉 전 종가) ÷ (ATR14 × √N) | "단기추세 z 가 +1 이상" |
+| 추세 방향 지속 봉 | `trend_s_run` · `trend_m_run` · `trend_l_run` · `trend_xl_run` | 그 방향(`*_dir`)이 이어진 봉 수(방향이 바뀐 봉 = 1). 방향 NULL 이면 NULL | "장기추세 상승이 60봉 이상 이어진 날" |
 
 - 레거시 열 `trend_*_state` · `trend_*_pct` · `trend_*_bars` 는 **레거시, 질의 비권장**입니다(이동평균 교차 기반이며 정확도 실측에서 부적합 판정).
 

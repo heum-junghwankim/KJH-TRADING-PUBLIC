@@ -26,6 +26,18 @@ PINE = os.path.join(REPO, 'pinescript', 'VWAP', 'auto-vwap.pine')
 R2_9 = ['trend_s_ret', 'trend_s_z', 'trend_s_dir', 'trend_m_ret', 'trend_m_z', 'trend_m_dir', 'trend_l_ret', 'trend_l_z', 'trend_l_dir']
 LEGACY9 = ['trend_s_pct', 'trend_s_bars', 'trend_m_pct', 'trend_m_bars', 'trend_l_pct', 'trend_l_bars', 'trend_s_state', 'trend_m_state', 'trend_l_state']
 LENS = (('trend_s', 20), ('trend_m', 50), ('trend_l', 100))
+NEW7 = ['trend_xl_ret', 'trend_xl_z', 'trend_xl_dir', 'trend_s_run', 'trend_m_run', 'trend_l_run', 'trend_xl_run']   # 변경 2026-12-10: 열 사전에서 R2 9열 뒤(tests/test_trend_run_db.py)
+
+
+@pytest.fixture(autouse=True)
+def _cols_as_of_r2(request, monkeypatch):
+    """test_updcols_* 는 'R2 9열 표 끝 추가(78 → 87열)' 시나리오 → 열 사전을 그 시점(trend_l_dir 까지)으로 고정.
+    (구: 고정 없음 — 변경 2026-12-10 지속 봉 · 초장기 7열이 열 사전 끝에 붙으며 '추가 열 = 열 사전 맨 끝' 조건이 깨져 고정 추가, test_vrvp_touch 선례.)
+    7열 추가 경로는 test_trend_run_db.py."""
+    if request.node.name.startswith('test_updcols'):
+        i = IN.names().index('trend_l_dir') + 1
+        monkeypatch.setattr(IN, 'COLUMNS', IN.COLUMNS[:i])
+    yield
 
 
 def _isna(x):
@@ -198,8 +210,10 @@ def test_consistent_with_r2_cell(seed):
 # ---------------------------------------------------------------- 열 사전 · frame · Pine 줄
 def test_column_dictionary():
     names = IN.names()
-    assert names[-9:] == R2_9
-    assert names[-10] == 'vrvp200_touch'
+    # (구) assert names[-9:] == R2_9 · names[-10] == 'vrvp200_touch' — 변경 2026-12-10: R2 9열 뒤에 지속 봉 · 초장기 7열이 붙음
+    i = names.index('trend_s_ret')
+    assert names[i:i + 9] == R2_9 and names[i + 9:] == NEW7
+    assert names[i - 1] == 'vrvp200_touch'
     col = {n: (t, d, s) for n, t, d, s in IN.COLUMNS}
     for k in R2_9:
         assert col[k][0] == ('TINYINT' if k.endswith('_dir') else 'DOUBLE')
@@ -225,7 +239,9 @@ def test_pine_lines():
     L = lambda n: p[n - 1].strip()
     # (구) assert L(2704) == 'int trR2N = trR2K == 0 ? 20 : trR2K == 1 ? 50 : 100'
     assert L(2736) == 'int trR2N = trR2K == 0 ? 20 : trR2K == 1 ? 50 : trR2K == 2 ? 100 : 200   // (구: trR2K == 0 ? 20 : trR2K == 1 ? 50 : 100)'
-    assert tuple(n for _, n in CN.TREND_R2_LENS) == (20, 50, 100)
+    # (구) assert tuple(n for _, n in CN.TREND_R2_LENS) == (20, 50, 100) — 변경 2026-12-10: 초장기추세(200) DB 동기화로 N = 200 추가(trend_xl)
+    assert tuple(n for _, n in CN.TREND_R2_LENS) == (20, 50, 100, 200)
+    assert tuple(nm for nm, _ in CN.TREND_R2_LENS) == ('trend_s', 'trend_m', 'trend_l', 'trend_xl')
     assert L(2741) == 'float trR2C0 = close[trendOff]' and L(2742) == 'float trR2CN = close[trendOff + trR2N]'
     assert L(2743) == 'float trR2Atr = ltAtrTable[trendOff]' and p[643] == 'ltAtrTable = ta.atr(14)'
     assert L(2744) == 'if bar_index >= trendOff + trR2N and not na(trR2C0) and not na(trR2CN) and trR2CN > 0 and not na(trR2Atr) and trR2Atr > 0'

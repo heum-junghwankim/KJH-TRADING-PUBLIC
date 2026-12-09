@@ -263,8 +263,9 @@ def test_pine_source_lines():
 def test_column_dictionary_tail():
     names = IN.names()
     # (구) assert names[-3:] == TOUCH3 · names[-4] == 'vrvp200_poc_pct' — 변경 2026-12-09: 배경 3열 뒤에 추세 확인 R2 9열이 붙음
-    assert names[-12:] == TOUCH3 + R2_9
-    assert names[-13] == 'vrvp200_poc_pct'
+    # (구) assert names[-12:] == TOUCH3 + R2_9 · names[-13] == 'vrvp200_poc_pct' — 변경 2026-12-10: R2 9열 뒤에 지속 봉 · 초장기 7열이 붙음
+    assert names[-19:] == TOUCH3 + R2_9 + ['trend_xl_ret', 'trend_xl_z', 'trend_xl_dir', 'trend_s_run', 'trend_m_run', 'trend_l_run', 'trend_xl_run']
+    assert names[-20] == 'vrvp200_poc_pct'
     col = {n: (t, d, s) for n, t, d, s in IN.COLUMNS}
     for k in TOUCH3:
         assert col[k][0] == 'TINYINT'

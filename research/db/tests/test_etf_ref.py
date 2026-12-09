@@ -204,6 +204,7 @@ def test_process_etf_without_ref_runs_and_trend_unchanged(tmp_path, monkeypatch)
     yes = B.process_etf('111111')
     assert no['ind_daily'].equals(yes['ind_daily'])                                  # 일봉은 기준표 주봉의 영향 없음
     tr = [k for k in yes['ind_weekly'].columns if k.startswith('trend_') and k.endswith(('_ret', '_z', '_dir'))]
-    assert len(tr) == 9 and no['ind_weekly'][tr].equals(yes['ind_weekly'][tr])      # 추세 R2(가격 · ATR 만 사용)는 거래량과 무관
+    # (구) len(tr) == 9 — 변경 2026-12-10: 초장기추세(200) R2 3열 추가로 12열
+    assert len(tr) == 12 and no['ind_weekly'][tr].equals(yes['ind_weekly'][tr])     # 추세 R2(가격 · ATR 만 사용)는 거래량과 무관
     assert no['ind_weekly']['trend_s_dir'].notna().any()                             # 비어 있는 열끼리의 비교가 아님
     assert not no['ind_weekly'].equals(yes['ind_weekly'])                             # 기준표 주봉은 실제로 거래량 계열 열을 바꾼다(대조군)

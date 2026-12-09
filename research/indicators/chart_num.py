@@ -19,6 +19,8 @@
     vrvp_touch · srp_atr, auto-vwap.pine 2645~2674 · 2159~2161, srOff = 0) — 색 값 자체는 저장하지 않는다.
     추가(변경 2026-12-09: "우선 DB화하자. 레거시 추세와 뉴 추세 모두 저장"): 추세 확인 R2 9열 trend_{s,m,l}_ret(% 단위) · _z · _dir(TINYINT +1 / 0 / −1 / NULL)
     (trend_r2, auto-vwap.pine 2702~2721, trendOff = 0). 레거시 trend_*_pct · _bars · _state(VWMA 교차 1185~1293)는 그대로 저장한다. (2026-12-10 auto-vwap.pine +32줄 → R2 블록 2734~2755)
+    추가(변경 2026-12-10: 추세 확인 DB 동기화): 초장기추세(200) R2 3열 trend_xl_ret · _z · _dir(TREND_R2_LENS 에 N = 200)
+    + 지속 봉 4열 trend_{s,m,l,xl}_run(SMALLINT, trend_run = f_trR2Run 2717, trendOff = 0, 방향 NULL 이면 NULL). 레거시 trend_*_bars 와 별개. (Pine 출처: 지속 봉 2710~2729)
   - 기존 엔진 모듈(auto_vwap · triple_stoch · rsi_div · common)은 import 만 하고 수정하지 않는다. 기존 키(예: atr_hi_pct 구 정의)는 건드리지 않는다.
   - 모든 계산은 봉 t 까지의 데이터만 쓴다(미래 참조 없음). 교차 전환가는 Pine 실시간봉 모드(crossOff = 0)를 확정봉 t 에 적용한 값
     = '다음 봉 종가가 얼마면 교차가 바뀌는가'의 t 봉 종가 대비 %.
@@ -59,7 +61,9 @@ SRP_ATR_MULT = 0.5       # auto-vwap.pine 2161 srpAtr = (… ) * 0.5
 SRP_TOUCH_LENS = {50: 50, 100: 100, 200: 200}   # VRVP(N) 행 → S&R 세트 길이: VRVP(50) ↔ 세트 2 srpLen50 · VRVP(100) ↔ 세트 3 srpLen100 · VRVP(200) ↔ 세트 4 srpLen200 (2139~2143 기본값, 2647 매핑)
 # ---- 추세 확인 3행 R2 (변경 2026-12-09: "우선 DB화하자. 레거시 추세와 뉴 추세 모두 저장") — auto-vwap.pine 파일 끝 R2 블록(2702~2721, 커밋 f2dfd21), trendOff = 0(확정봉 t). (2026-12-10 auto-vwap.pine +32줄 → R2 블록 2734~2755)
 #      레거시 trend_*_pct · _bars · _state(VWMA 교차, 1185~1293)는 그대로 두고 별도 9열을 더한다.
-TREND_R2_LENS = (('trend_s', 20), ('trend_m', 50), ('trend_l', 100))   # 2704 trR2N = 20 / 50 / 100
+# (구) TREND_R2_LENS = (('trend_s', 20), ('trend_m', 50), ('trend_l', 100))   # 2704 trR2N = 20 / 50 / 100
+# (2026-12-10 변경: 추세 확인 4행 초장기추세(200) DB 동기화) N = 200 추가 — 접두어 trend_xl(s · m · l 다음 'extra-long'; 'trend_x' 는 교차 열 *_x_dir · *_x_pct · *_x_bars 와 이름 패턴이 겹쳐 쓰지 않음)
+TREND_R2_LENS = (('trend_s', 20), ('trend_m', 50), ('trend_l', 100), ('trend_xl', 200))   # 2736 trR2N = 20 / 50 / 100 / 200
 TREND_R2_TOL = 0.25      # auto-vwap.pine 108 ltFlatTol 기본값(구 추세 데드밴드와 같은 입력 공유)
 
 
@@ -665,6 +669,16 @@ def trend_r2(c, atr, n, tol=TREND_R2_TOL):
     return ret, z, d
 
 
+def trend_run(d):
+    """추세 확인 지속 봉(변경 2026-12-10: auto-vwap.pine 2717 f_trR2Run · 2726~2729 var 카운터 trR2Run{N}) — 봉 t 의 R2 방향(+1 / 0 / −1)이 몇 봉째 이어지는지(봉 t 포함).
+    Pine 카운터 = f_srRun 식: 방향 na → 0, 직전 방향이 na 아니고 같으며 직전 카운터 > 0 → 직전 + 1, 아니면 1 (= run_of_state 와 같은 식 — 직전 방향이 유효하면 직전 카운터 ≥ 1).
+    DB 관례: 방향 NULL(미준비) 봉은 Pine 카운터 0(차트 표는 '-') 대신 NULL 로 저장 → 반환 float 배열(NaN = NULL), 값 있는 봉은 ≥ 1.
+    d = trend_r2 의 dir 배열(trendOff = 0). Pine f_trR2Dir 의 z 는 표 계산 줄과 같은 연산 순서라 dir 이 비트 단위로 같다(2708 주석)."""
+    d = np.asarray(d, float)
+    run = run_of_state(d).astype(float)
+    return np.where(np.isnan(d), np.nan, run)
+
+
 # ---------------------------------------------------------------- 전체
 def compute(df, mt=1.0, vrvp_at=None):
     """df: o h l c v (수정주가, 시간 오름차순). 반환 {열 이름: 배열} — research/db/ind_num.py COLUMNS 순서의 계산 열 전부.
@@ -738,4 +752,8 @@ def compute(df, mt=1.0, vrvp_at=None):
     #      ATR = X['atr'](common.atr 14, RMA — atr14_pct 와 같은 배열). 레거시 trend_*_pct · _bars · _state 는 위 그대로(값 불변).
     for nm, n_ in TREND_R2_LENS:
         R[nm + '_ret'], R[nm + '_z'], R[nm + '_dir'] = trend_r2(c, X['atr'], n_)
+    # ---- 추세 확인 지속 봉 4열(변경 2026-12-10: 'N% | N봉' DB 동기화) — trend_{s,m,l,xl}_run, srOff(trendOff) = 0.
+    #      Pine f_trR2Dir(n)(2710~2716) = 위 trend_r2 의 dir 과 같은 식 · 같은 가드(trendOff = 0) → 그 dir 배열에 f_trR2Run(2717) 카운터를 적용.
+    for nm, _ in TREND_R2_LENS:
+        R[nm + '_run'] = trend_run(R[nm + '_dir'])
     return R
