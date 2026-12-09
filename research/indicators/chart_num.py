@@ -18,7 +18,7 @@
     추가(변경 2026-12-09: 지지/저항 임계가 행 배경색 DB화): vrvp50/100/200_touch 3열(TINYINT 상태 코드 +1 초록 지지 / −1 빨강 저항 / 0 회색 / NULL,
     vrvp_touch · srp_atr, auto-vwap.pine 2645~2674 · 2159~2161, srOff = 0) — 색 값 자체는 저장하지 않는다.
     추가(변경 2026-12-09: "우선 DB화하자. 레거시 추세와 뉴 추세 모두 저장"): 추세 확인 R2 9열 trend_{s,m,l}_ret(% 단위) · _z · _dir(TINYINT +1 / 0 / −1 / NULL)
-    (trend_r2, auto-vwap.pine 2702~2721, trendOff = 0). 레거시 trend_*_pct · _bars · _state(VWMA 교차 1185~1293)는 그대로 저장한다.
+    (trend_r2, auto-vwap.pine 2702~2721, trendOff = 0). 레거시 trend_*_pct · _bars · _state(VWMA 교차 1185~1293)는 그대로 저장한다. (2026-12-10 auto-vwap.pine +32줄 → R2 블록 2734~2755)
   - 기존 엔진 모듈(auto_vwap · triple_stoch · rsi_div · common)은 import 만 하고 수정하지 않는다. 기존 키(예: atr_hi_pct 구 정의)는 건드리지 않는다.
   - 모든 계산은 봉 t 까지의 데이터만 쓴다(미래 참조 없음). 교차 전환가는 Pine 실시간봉 모드(crossOff = 0)를 확정봉 t 에 적용한 값
     = '다음 봉 종가가 얼마면 교차가 바뀌는가'의 t 봉 종가 대비 %.
@@ -57,7 +57,7 @@ VRVP_CHUNK = 1024        # 메모리 상한용 봉 묶음(결과 불변)
 SRP_ATR_LEN = 200        # auto-vwap.pine 2159 srpAtrRaw = ta.atr(200)
 SRP_ATR_MULT = 0.5       # auto-vwap.pine 2161 srpAtr = (… ) * 0.5
 SRP_TOUCH_LENS = {50: 50, 100: 100, 200: 200}   # VRVP(N) 행 → S&R 세트 길이: VRVP(50) ↔ 세트 2 srpLen50 · VRVP(100) ↔ 세트 3 srpLen100 · VRVP(200) ↔ 세트 4 srpLen200 (2139~2143 기본값, 2647 매핑)
-# ---- 추세 확인 3행 R2 (변경 2026-12-09: "우선 DB화하자. 레거시 추세와 뉴 추세 모두 저장") — auto-vwap.pine 파일 끝 R2 블록(2702~2721, 커밋 f2dfd21), trendOff = 0(확정봉 t).
+# ---- 추세 확인 3행 R2 (변경 2026-12-09: "우선 DB화하자. 레거시 추세와 뉴 추세 모두 저장") — auto-vwap.pine 파일 끝 R2 블록(2702~2721, 커밋 f2dfd21), trendOff = 0(확정봉 t). (2026-12-10 auto-vwap.pine +32줄 → R2 블록 2734~2755)
 #      레거시 trend_*_pct · _bars · _state(VWMA 교차, 1185~1293)는 그대로 두고 별도 9열을 더한다.
 TREND_R2_LENS = (('trend_s', 20), ('trend_m', 50), ('trend_l', 100))   # 2704 trR2N = 20 / 50 / 100
 TREND_R2_TOL = 0.25      # auto-vwap.pine 108 ltFlatTol 기본값(구 추세 데드밴드와 같은 입력 공유)
@@ -640,12 +640,12 @@ def vrvp_touch(h, l, c, set_len, atr_half=None):
 
 # ---------------------------------------------------------------- 추세 확인 3행 R2 (변경 2026-12-09: 레거시 · 뉴 추세 모두 DB 저장)
 def trend_r2(c, atr, n, tol=TREND_R2_TOL):
-    """auto-vwap.pine R2 블록(2709~2716)을 trendOff = 0(확정봉 t, bar_index = t, 원천 첫 봉 = 0)으로 모든 봉에 적용.
+    """auto-vwap.pine R2 블록(2709~2716)을 trendOff = 0(확정봉 t, bar_index = t, 원천 첫 봉 = 0)으로 모든 봉에 적용. (2026-12-10 auto-vwap.pine +32줄 → 2741~2748)
     atr = ltAtrTable = ta.atr(14)(644, RMA) — 엔진 common.atr(h, l, c, 14) = auto_vwap X['atr'] = DB atr14_pct 의 ATR.
     반환 (ret_pct, z, dir) float 배열(NaN = NULL):
       ret_pct = (c[t] / c[t − n] − 1) × 100 (% 단위 — DB pct 열 관례. Pine trR2Ret 는 비율, 표시는 math.round(ret × 1000) / 10 → 소수 1자리 %)
-      z       = (c[t] − c[t − n]) / (atr[t] × √n)                                        (2714)
-      dir     = +1 (z ≥ +tol) / −1 (z ≤ −tol) / 0 (그 사이, 횡보) — 두 경계 모두 포함     (2715~2716)
+      z       = (c[t] − c[t − n]) / (atr[t] × √n)                                        (2714) (2026-12-10 auto-vwap.pine +32줄 → 2746)
+      dir     = +1 (z ≥ +tol) / −1 (z ≤ −tol) / 0 (그 사이, 횡보) — 두 경계 모두 포함     (2715~2716) (2026-12-10 auto-vwap.pine +32줄 → 2747~2748)
     미준비(2712) = t < n · c[t] na · c[t − n] na · c[t − n] ≤ 0 · atr[t] na · atr[t] ≤ 0 → 세 값 모두 NULL."""
     c = np.asarray(c, float); a = np.asarray(atr, float)
     N = len(c)
@@ -655,9 +655,9 @@ def trend_r2(c, atr, n, tol=TREND_R2_TOL):
     c0, cn, a0 = c[n:], c[:-n], a[n:]
     with np.errstate(invalid='ignore', divide='ignore'):
         ok = ~np.isnan(c0) & ~np.isnan(cn) & (cn > 0) & ~np.isnan(a0) & (a0 > 0)
-        r = c0 / cn - 1                                                    # 2713 trR2Ret
-        zz = (c0 - cn) / (a0 * np.sqrt(n))                                 # 2714 trR2Z (math.sqrt 와 같은 IEEE sqrt)
-        up = zz >= tol                                                     # 2715
+        r = c0 / cn - 1                                                    # 2713 trR2Ret (2026-12-10 auto-vwap.pine +32줄 → 2745)
+        zz = (c0 - cn) / (a0 * np.sqrt(n))                                 # 2714 trR2Z (math.sqrt 와 같은 IEEE sqrt) (2026-12-10 auto-vwap.pine +32줄 → 2746)
+        up = zz >= tol                                                     # 2715 (2026-12-10 auto-vwap.pine +32줄 → 2747)
         dn = ~up & (zz <= -tol)                                            # 2716
     ret[n:] = np.where(ok, r * 100.0, np.nan)
     z[n:] = np.where(ok, zz, np.nan)

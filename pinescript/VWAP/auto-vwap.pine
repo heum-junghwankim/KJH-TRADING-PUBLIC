@@ -1965,8 +1965,8 @@ TBL_SECTIONS = 4   // (2026-11-26 기울기 전환가 섹션 표 출력 제거�
 TBL_MAX_ROWS = 4   // (구, 2026-11-30 이전: 3)  (2026-11-26 변경 없음: 교차 전환가 D/E 행 추가로 3행, 최댓값 3 유지) (2026-11-24 이격도 행 표 출력 제거로 4→3) (2026-11-19 상승확장(20)·하락확장(20) 2행을 밴드워킹(20) 1행으로 합쳐 5→4; 직전: 상승확장(50)·하락확장(50) 행 출력 제거로 7→5) 이전: 섹션 데이터 행 수 최댓값(변동성 임계가 — 2026-11-09 ATR(14) 행 추가로 5→6, 2026-11-11 σ20 백분위(120) 행 추가로 6→7)
 // 행 제목(label) 셀 배경 — 데이터 행 제목 셀과 가로형 빈칸이 공유(변경: 빈칸이 차트 배경으로 비쳐 '구멍'처럼 보이지 않게 제목 셀과 같은 톤으로 칠함). 값은 기존 리터럴 color.new(color.gray, 20) 그대로.
 TBL_LABEL_BG = color.new(color.gray, 20)
-f_tblSecRows(int sec) => sec == 0 ? 3 : sec == 1 ? 3 : sec == 2 ? 4 : 3   // (2026-11-30 변동성 임계가 3→4행(고저 변동폭(5) 추가). 구: sec == 0 ? 3 : sec == 1 ? 3 : sec == 2 ? 3 : 3) (2026-11-26 기울기 전환가 섹션 제거 + 교차 전환가 2→3행(D/E). 구: sec == 0 ? 3 : sec == 1 ? 3 : sec == 2 ? 2 : sec == 3 ? 3 : 3) (2026-11-24 변동성 임계가 4→3, 이격도 행 표 출력 제거. 구: sec == 3 ? 4)
-f_tblSecStart(int sec) => sec == 0 ? 0 : sec == 1 ? 4 : sec == 2 ? 8 : 13   // (2026-11-30 고저 변동폭(5) 행 추가로 지지·저항 시작 행 12→13. 구: ... : 12) (2026-11-26 4섹션: 추세 0 · 교차 4 · 변동성 8 · 지지저항 12. 구: sec == 0 ? 0 : sec == 1 ? 4 : sec == 2 ? 8 : sec == 3 ? 11 : 15) 세로형 섹션 헤더 행(2026-11-24 이격도 행 표 출력 제거로 지지·저항 16→15, 구: ... : 16; 변경 2026-11-05 기울기 전환가 4→3행으로 이후 섹션 1행씩 당김; 2026-11-09 변동성 임계가 ATR 행 추가로 지지·저항 17→18; 2026-11-11 σ20 백분위 행 추가로 18→19; 2026-11-19 확장(50) 2행 출력 제거로 19→17; 2026-11-19 밴드워킹(20) 합침으로 17→16)
+f_tblSecRows(int sec) => sec == 0 ? 4 : sec == 1 ? 3 : sec == 2 ? 4 : 3   // (변경 2026-12-10: 추세 확인 3→4행(초장기추세(200) 추가). 구: sec == 0 ? 3 : sec == 1 ? 3 : sec == 2 ? 4 : 3) (2026-11-30 변동성 임계가 3→4행(고저 변동폭(5) 추가). 구: sec == 0 ? 3 : sec == 1 ? 3 : sec == 2 ? 3 : 3) (2026-11-26 기울기 전환가 섹션 제거 + 교차 전환가 2→3행(D/E). 구: sec == 0 ? 3 : sec == 1 ? 3 : sec == 2 ? 2 : sec == 3 ? 3 : 3) (2026-11-24 변동성 임계가 4→3, 이격도 행 표 출력 제거. 구: sec == 3 ? 4)
+f_tblSecStart(int sec) => sec == 0 ? 0 : sec == 1 ? 5 : sec == 2 ? 9 : 14   // (변경 2026-12-10: 추세 확인 4행으로 이후 섹션 1행씩 밀림 — 교차 4→5 · 변동성 8→9 · 지지저항 13→14. 구: sec == 0 ? 0 : sec == 1 ? 4 : sec == 2 ? 8 : 13) (2026-11-30 고저 변동폭(5) 행 추가로 지지·저항 시작 행 12→13. 구: ... : 12) (2026-11-26 4섹션: 추세 0 · 교차 4 · 변동성 8 · 지지저항 12. 구: sec == 0 ? 0 : sec == 1 ? 4 : sec == 2 ? 8 : sec == 3 ? 11 : 15) 세로형 섹션 헤더 행(2026-11-24 이격도 행 표 출력 제거로 지지·저항 16→15, 구: ... : 16; 변경 2026-11-05 기울기 전환가 4→3행으로 이후 섹션 1행씩 당김; 2026-11-09 변동성 임계가 ATR 행 추가로 지지·저항 17→18; 2026-11-11 σ20 백분위 행 추가로 18→19; 2026-11-19 확장(50) 2행 출력 제거로 19→17; 2026-11-19 밴드워킹(20) 합침으로 17→16)
 f_tblCol(int sec, int c) => TBL_HORIZONTAL ? 2 * sec + c : c
 f_tblRow(int sec, int r) => TBL_HORIZONTAL ? r : f_tblSecStart(sec) + r
 // 2026-11-20 변경: 테이블 호버 툴팁 비표시, 문구는 보존 — 복원 시 tooltip=tip 재추가 (f_tblHeader · f_tblItemTxt의 table.cell, tip 인자 · 문구 변수는 그대로)
@@ -1982,10 +1982,10 @@ f_tblItemTxt(table t, int sec, int r, string label, string val, color valBg, str
     table.cell(t, f_tblCol(sec, 1), f_tblRow(sec, r), val, text_color=valTxt, bgcolor=valBg, text_size=size.small, text_formatting=valBold ? text.format_bold : text.format_none)
 f_tblItem(table t, int sec, int r, string label, string val, color valBg, string tip) =>
     f_tblItemTxt(t, sec, r, label, val, valBg, tip, color.white, false)
-var table statusTable = table.new(position.top_right, TBL_HORIZONTAL ? 2 * TBL_SECTIONS : 2, TBL_HORIZONTAL ? 1 + TBL_MAX_ROWS : 17, border_width=1, border_color=color.new(color.gray, 50))
+var table statusTable = table.new(position.top_right, TBL_HORIZONTAL ? 2 * TBL_SECTIONS : 2, TBL_HORIZONTAL ? 1 + TBL_MAX_ROWS : 18, border_width=1, border_color=color.new(color.gray, 50))   // (변경 2026-12-10: 세로형 17→18행(추세 확인 4행). 최대 인덱스: 세로 col 1 · row 17 < 2×18, 가로 col 7 · row 4 < 8×5(TBL_MAX_ROWS 4 불변). 구: ... : 17)
 if showStatusTable and barstate.islast
     // 섹션 헤더 제목 = "섹션명 (기준봉)"(변경) — 각 섹션 기준봉 input(baseTrendMode·baseSlopeMode·baseCrossMode·baseVolMode·baseSrMode) 값을 붙인다. islast 블록 안에서만 결합, 스타일 불변.
-    // 섹션1: 추세 확인 (VWMA MA 기반 후행(lagging) 지표 — 단기/중기/장기 추세 3행). (변경: 단기 추세 위에 머지 헤더 신설. 이후 별도 변경으로 헤더 "후행 추세 확인"→"추세 확인" 개명·테이블 최상단으로 이동.)
+    // 섹션1: 추세 확인 (VWMA MA 기반 후행(lagging) 지표 — 단기/중기/장기 추세 3행 — 2026-12-10 4행(초장기추세(200) 추가, 표 출력은 파일 끝 R2 블록)). (변경: 단기 추세 위에 머지 헤더 신설. 이후 별도 변경으로 헤더 "후행 추세 확인"→"추세 확인" 개명·테이블 최상단으로 이동.)
     f_tblHeader(statusTable, 0, "추세 확인 (" + baseTrendMode + ")", na)
     f_tblItem(statusTable, 0, 1, "단기추세", stCellText, stCellColor[trendOff], laggingStTooltip)
     f_tblItem(statusTable, 0, 2, "중기추세", mtCellText, mtCellColor[trendOff], laggingMtTooltip)
@@ -2675,10 +2675,10 @@ if tableBar
         // (구: 값 칸 배경 color.new(color.gray, 40) 고정) f_tblItemTxt(statusTable, 3, srVpK + 1, "VRVP(" + str.tostring(srVpN) + ")", srVpTxt, color.new(color.gray, 40), srVpTooltip, color.white, true)
         f_tblItemTxt(statusTable, 3, srVpK + 1, "VRVP(" + str.tostring(srVpN) + ")", srVpTxt, srVpBg, srVpTooltip, color.white, true)
 
-// ── 추세 확인 3행 = R2 방식(N봉 수익률 + ATR 정규화 z) (변경 2026-12-09, 표시 전용 — 매매 신호 아님) ──
+// ── 추세 확인 3행 = R2 방식(N봉 수익률 + ATR 정규화 z) (변경 2026-12-09, 표시 전용 — 매매 신호 아님) ── (변경 2026-12-10: 3행 → 4행 — 초장기추세(200) 추가, 값 괄호 '(N봉)' → ' | 지속 봉')
 //  ▸ 배경: 구 표시(VWMA 교차 + 강/약)는 2026-12-09 실측에서 방향 정확도 60~63%(단순 N봉 수익률 부호 70~71%보다 낮음), 강/약과 실제 세기 상관 0.06~0.08로 부적합 판정.
 //    채택 검증 세션 R2 권고 → Pine 우선 수정 지시. 2010~2023 표본 외(OOS) 검증은 이후 별도. DB(trend_* 열) · 엔진 · 열 사전은 이번 범위 밖(이후 단계). → (2026-12-09 반영 완료: DB ind_* 9열 trend_{s,m,l}_{ret,z,dir} · 엔진 chart_num.trend_r2, 커밋 4b725b3)
-//  ▸ 행 = 섹션 0(추세 확인) 행 1~3: 단기추세(20) · 중기추세(50) · 장기추세(100). N은 관행값 고정(입력 없음).
+//  ▸ 행 = 섹션 0(추세 확인) 행 1~3: 단기추세(20) · 중기추세(50) · 장기추세(100). N은 관행값 고정(입력 없음). (변경 2026-12-10: 행 1~4 — 4행 초장기추세(200) 추가(N = 200), 같은 R2 로직 · 같은 미준비 가드)
 //  ▸ 기준봉 = trendOff(입력 '기준봉: 추세 확인', 기본 완성봉) — 구 추세 행과 같은 오프셋.
 //  ▸ 계산: ret = close[trendOff] / close[trendOff + N] − 1
 //          z   = (close[trendOff] − close[trendOff + N]) / (ltAtrTable[trendOff] × √N)
@@ -2689,21 +2689,53 @@ if tableBar
 //  ▸ 미준비 → 값 '-' · 배경 color.new(color.gray, 50)(구 미준비 표기와 같음):
 //    bar_index < trendOff + N(= 봉 수 < N + trendOff + 1) · close[trendOff] 또는 close[trendOff + N] na · ATR na.
 //    추가 가드(0 나눗셈 방지): close[trendOff + N] ≤ 0 · ATR ≤ 0도 미준비로 처리.
-//  ▸ 값 '상승 +5.2% (20봉)' / '횡보 +0.4% (20봉)' / '하락 -3.1% (50봉)': % = ret × 100, 소수 1자리, 부호 포함.
+//  ▸ 값 '상승 +5.2% (20봉)' / '횡보 +0.4% (20봉)' / '하락 -3.1% (50봉)': % = ret × 100, 소수 1자리, 부호 포함. (변경 2026-12-10: 괄호 '(N봉)'은 창 길이 상수라 의도(현 상태 지속 봉)와 달라 폐지 → 값 '상승 +5.2% | 12봉' / '횡보 +0.4% | 3봉' / '하락 -3.1% | 7봉' = 상태어 + 공백 + % + ' | ' + 지속 봉, 아래 '지속 봉' 절)
 //    반올림 = math.round(ret × 1000) / 10(VRVP 블록 srVpDist와 같은 방식), 0이면 '+0.0'(−0.0 방지). 방향은 z로, %는 ret로 정하므로 '횡보 +0.4%'처럼 부호와 방향이 따로 읽힌다.
 //  ▸ 값 칸 배경: 상승 color.new(ltUpColor, 30) · 하락 color.new(ltDownColor, 30) · 횡보 color.new(color.gray, 50). 글자 흰색 · 보통 굵기(f_tblItem 그대로, 구와 같음).
 //  ▸ 표시에서 사라진 것: 강/약 단계 · 골든/데드 크로스 봉 표시 · 확립 전 5봉 처리.
 //    구 계산(st* · mt* · lt*, 1185~1293줄)과 구 표 출력(1990~1992줄)은 DB trend_* 열의 출처라 삭제 · 수정 없이 그대로 두고, 이 블록이 같은 칸(섹션 0 행 1~3)의
 //    제목 · 값 · 배경을 덮어쓴다(같은 tableBar 실행에서 나중 table.cell이 이김 — 파일 끝 VRVP 블록과 같은 방식, 2302줄 이전 줄 수 불변).
 //  ▸ 툴팁: 2026-11-20부터 표 호버 툴팁 비표시(f_tblItemTxt가 tip 인자를 table.cell에 넘기지 않음) — 표시 경로가 없어 기존 툴팁 변수(laggingStTooltip · laggingMtTooltip · laggingLtTooltip)를 그대로 넘기고 문구는 바꾸지 않는다(구 정의 문구, 화면 미표시).
-//  ▸ 비용: tableBar(마지막 봉)에서만 3회 계산. 과거 참조 최대 [trendOff + 100] ≤ 101 → max_bars_back=1000 안. 미래참조 · request.* 없음.
+//  ▸ 비용: tableBar(마지막 봉)에서만 3회 계산. 과거 참조 최대 [trendOff + 100] ≤ 101 → max_bars_back=1000 안. 미래참조 · request.* 없음. (변경 2026-12-10: 표 계산 4회, 과거 참조 최대 [trendOff + 200] ≤ 201 · 전역 지속 봉 시리즈의 close[200] → max_bars_back=1000 안)
 //  ▸ 리페인팅: 완성봉 모드(기본)는 확정봉 기준이라 형성 중 봉 틱에 바뀌지 않음. 실시간봉 모드는 틱마다 갱신(구 추세 행과 같은 규칙).
-//  ▸ 표 크기 · f_tblSecRows(0) = 3 불변(같은 칸을 이 블록에서 씀).
+//  ▸ 표 크기 · f_tblSecRows(0) = 3 불변(같은 칸을 이 블록에서 씀). (변경 2026-12-10: f_tblSecRows(0) = 4 · f_tblSecStart 교차 5 · 변동성 9 · 지지저항 14 · 세로형 18행. 1~3행은 구 출력 줄을 덮어쓰고 4행은 이 블록만 씀 — 구 출력 줄 · 구 계산 불변)
+//  ▸ (추가 2026-12-10) 지속 봉 = 기준봉(trendOff)의 R2 방향(상승 +1 · 횡보 0 · 하락 −1)이 몇 봉째 이어지는지.
+//    · 방향을 매 봉 전역 시리즈 trR2D{N}(f_trR2Dir, 오프셋 0 = 각 봉을 기준봉으로 본 위 정의와 같은 식 · 같은 가드)으로 계산하고,
+//      var 카운터 trR2Run{N}를 매 봉 갱신한 뒤 표에서는 [trendOff]로 읽는다(tableBar 전용 루프 아님 → 기준봉 오프셋 정확, history 연속).
+//    · 카운트 규칙 = 이 파일 기존 '| N봉' 관행 그대로: 기준봉 포함 · 상태가 바뀐 봉 = 1봉(밴드워킹 vwWalkRun · T/D tdxRun ·
+//      기울기 전환가 f_slopeRun · 50/100/200선 f_srRun과 같은 식). 미준비(na) 봉 = 0(상태 끊김), 그 다음 준비 봉 = 1부터.
+//      상한 없음(기존 관행도 상한 없음). 표시 형식 ' | N봉'은 f_srRunText · f_slopeRunText와 같음(N < 1이면 붙이지 않음).
+//    · f_trR2Dir의 z 식은 아래 표 계산 줄과 같은 연산 순서(차 ÷ (ATR × √N))라 기준봉에서 표 방향과 카운터 방향이 비트 단위로 같다.
+//    · 실시간 봉: var는 틱마다 직전 확정값으로 롤백 후 재계산 → 이중 증가 없음. 미래참조 · request.* 없음. 표시 전용(DB · 엔진 미반영 — 이후 단계).
+f_trR2Dir(int n) =>
+    float d = na
+    float cN = close[n]
+    if bar_index >= n and not na(close) and not na(cN) and cN > 0 and not na(ltAtrTable) and ltAtrTable > 0
+        float z = (close - cN) / (ltAtrTable * math.sqrt(n))
+        d := z >= ltFlatTol ? 1.0 : z <= -ltFlatTol ? -1.0 : 0.0
+    d
+f_trR2Run(float d, int prevRun, float prevD) => na(d) ? 0 : (not na(prevD) and d == prevD and prevRun > 0 ? prevRun + 1 : 1)
+trR2D20 = f_trR2Dir(20)
+trR2D50 = f_trR2Dir(50)
+trR2D100 = f_trR2Dir(100)
+trR2D200 = f_trR2Dir(200)
+var int trR2Run20 = 0
+var int trR2Run50 = 0
+var int trR2Run100 = 0
+var int trR2Run200 = 0
+trR2Run20 := f_trR2Run(trR2D20, trR2Run20, trR2D20[1])
+trR2Run50 := f_trR2Run(trR2D50, trR2Run50, trR2D50[1])
+trR2Run100 := f_trR2Run(trR2D100, trR2Run100, trR2D100[1])
+trR2Run200 := f_trR2Run(trR2D200, trR2Run200, trR2D200[1])
+trR2RunAt20 = trR2Run20[trendOff]
+trR2RunAt50 = trR2Run50[trendOff]
+trR2RunAt100 = trR2Run100[trendOff]
+trR2RunAt200 = trR2Run200[trendOff]
 if tableBar
-    for trR2K = 0 to 2
-        int trR2N = trR2K == 0 ? 20 : trR2K == 1 ? 50 : 100
-        string trR2Name = trR2K == 0 ? "단기추세" : trR2K == 1 ? "중기추세" : "장기추세"
-        string trR2Tip = trR2K == 0 ? laggingStTooltip : trR2K == 1 ? laggingMtTooltip : laggingLtTooltip
+    for trR2K = 0 to 3   // (변경 2026-12-10: 0 to 2 → 0 to 3, 4행 초장기추세(200))
+        int trR2N = trR2K == 0 ? 20 : trR2K == 1 ? 50 : trR2K == 2 ? 100 : 200   // (구: trR2K == 0 ? 20 : trR2K == 1 ? 50 : 100)
+        string trR2Name = trR2K == 0 ? "단기추세" : trR2K == 1 ? "중기추세" : trR2K == 2 ? "장기추세" : "초장기추세"   // 행 이름은 이 삼항식 한 곳. (구: trR2K == 0 ? "단기추세" : trR2K == 1 ? "중기추세" : "장기추세")
+        string trR2Tip = trR2K == 0 ? laggingStTooltip : trR2K == 1 ? laggingMtTooltip : laggingLtTooltip   // 4행(200)은 장기 툴팁 재사용(화면 미표시)
         string trR2Txt = "-"
         color trR2Bg = color.new(color.gray, 50)
         float trR2C0 = close[trendOff]
@@ -2716,6 +2748,8 @@ if tableBar
             bool trR2Dn = not trR2Up and trR2Z <= -ltFlatTol
             float trR2Pct = math.round(trR2Ret * 1000) / 10.0
             string trR2PctTxt = trR2Pct == 0 ? "+0.0" : (trR2Pct > 0 ? "+" : "") + str.tostring(trR2Pct, "0.0")
-            trR2Txt := (trR2Up ? "상승" : trR2Dn ? "하락" : "횡보") + " " + trR2PctTxt + "% (" + str.tostring(trR2N) + "봉)"
+            // (구, 2026-12-10 이전: 괄호 = 창 길이 N 상수) trR2Txt := (trR2Up ? "상승" : trR2Dn ? "하락" : "횡보") + " " + trR2PctTxt + "% (" + str.tostring(trR2N) + "봉)"
+            int trR2Run = trR2K == 0 ? trR2RunAt20 : trR2K == 1 ? trR2RunAt50 : trR2K == 2 ? trR2RunAt100 : trR2RunAt200
+            trR2Txt := (trR2Up ? "상승" : trR2Dn ? "하락" : "횡보") + " " + trR2PctTxt + "%" + ((na(trR2Run) or trR2Run < 1) ? "" : " | " + str.tostring(trR2Run) + "봉")
             trR2Bg := trR2Up ? color.new(ltUpColor, 30) : trR2Dn ? color.new(ltDownColor, 30) : color.new(color.gray, 50)
         f_tblItem(statusTable, 0, trR2K + 1, trR2Name + "(" + str.tostring(trR2N) + ")", trR2Txt, trR2Bg, trR2Tip)

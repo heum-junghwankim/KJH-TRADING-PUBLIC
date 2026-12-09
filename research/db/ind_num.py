@@ -9,7 +9,7 @@
   본 DB 는 build.py --ind-dropcols 로 DROP). frame 은 VRVP 를 저장 구간 봉만 계산한다(창 밖 상태 없음 → 값 동일).
   추가(변경 2026-12-09: 지지/저항 임계가 행 배경색 DB화): vrvp50/100/200_touch 3열(TINYINT +1 초록 · −1 빨강 · 0 회색 · NULL)을 표 끝에 붙인다.
   추가(변경 2026-12-09: "우선 DB화하자. 레거시 추세와 뉴 추세 모두 저장"): 추세 확인 R2 9열 trend_{s,m,l}_ret(DOUBLE, %) · _z(DOUBLE) · _dir(TINYINT +1 / 0 / −1 / NULL)을
-  표 끝에 붙인다(auto-vwap.pine R2 블록 2702~2721, trendOff = 0). 레거시 trend_*_pct · _bars · _state 9열은 값 불변 · 설명에 '레거시' 표기.
+  표 끝에 붙인다(auto-vwap.pine R2 블록 2702~2721, trendOff = 0 — 2026-12-10 지속 봉 시리즈 추가로 2734~2755, 출처 줄 2713~2715 → 2745~2747). 레거시 trend_*_pct · _bars · _state 9열은 값 불변 · 설명에 '레거시' 표기.
 - 텍스트 파싱 경로가 아니라 엔진 배열(research/indicators/chart_num.compute)을 직접 읽는다.
 - 키 (ticker, date). 일봉 = 거래일, 주봉 = D31 마감 주봉(bars.aggregate, date = 그 주 마지막 세션). 지수 ETF(069500 · 229200)도 같은 표.
 - 열 사전 COLUMNS: (이름, DuckDB 형, 설명, (Pine 파일, 줄, 줄에 있어야 할 표지 문자열)). 테스트가 표지 문자열로 줄 번호를 확인한다.
@@ -154,15 +154,15 @@ COLUMNS = [
     # ---- 추세 확인 R2 9열(변경 2026-12-09: "우선 DB화하자. 레거시 추세와 뉴 추세 모두 저장, 엔진도 동기화 후 DB 저장"). auto-vwap.pine 파일 끝 R2 블록(2702~2721, 커밋 f2dfd21)을
     #      trendOff = 0(확정봉 t, bar_index = t, 원천 첫 봉 기준)으로. 본 DB 에는 build.py --ind-updcols 로 표 끝에 붙으므로 열 사전 맨 끝에 둔다. 계산 = chart_num.trend_r2.
     #      2026-12-09 정확도 실측 근거(현행 BA 0.61~0.63 < N봉 수익률 부호 0.71) · 2010~2023 OOS 미검증. 레거시 trend_*_pct · _bars · _state 와 별개.
-    ('trend_s_ret', D, '단기추세(20) R2 N봉 수익률 % = (종가 ÷ 20봉 전 종가 − 1) × 100 (% 단위, 반올림 전 — 차트 표는 math.round(ret × 1000) / 10 소수 1자리). NULL = 미준비(봉 t < 20(원천 첫 봉 기준) · 종가 · 20봉 전 종가 na · 20봉 전 종가 ≤ 0 · ATR(14) na · ATR ≤ 0)', (AV, 2713, 'float trR2Ret = trR2C0 / trR2CN - 1')),
-    ('trend_s_z', D, '단기추세(20) R2 z = (종가 − 20봉 전 종가) ÷ (ATR(14, RMA) × √20). ATR = ltAtrTable = ta.atr(14)(644) = atr14_pct 의 ATR. NULL 조건은 trend_s_ret 와 같음', (AV, 2714, 'float trR2Z = (trR2C0 - trR2CN) / (trR2Atr * math.sqrt(trR2N))')),
-    ('trend_s_dir', T, '단기추세(20) R2 방향 코드(차트 표 2026-12-09 이후 표시): +1 상승 = z ≥ +0.25 / −1 하락 = z ≤ −0.25 / 0 횡보 = 그 사이 (두 경계 포함, 0.25 = ltFlatTol 기본값) / NULL 미준비(trend_s_ret 와 같음, 차트는 \'-\' 회색). 방향은 z, 부호는 ret 로 정하므로 0(횡보)이어도 ret 부호는 있음', (AV, 2715, 'bool trR2Up = trR2Z >= ltFlatTol')),
-    ('trend_m_ret', D, '중기추세(50) R2 N봉 수익률 % = (종가 ÷ 50봉 전 종가 − 1) × 100 (% 단위, 반올림 전 — 차트 표는 math.round(ret × 1000) / 10 소수 1자리). NULL = 미준비(봉 t < 50(원천 첫 봉 기준) · 종가 · 50봉 전 종가 na · 50봉 전 종가 ≤ 0 · ATR(14) na · ATR ≤ 0)', (AV, 2713, 'float trR2Ret = trR2C0 / trR2CN - 1')),
-    ('trend_m_z', D, '중기추세(50) R2 z = (종가 − 50봉 전 종가) ÷ (ATR(14, RMA) × √50). ATR = ltAtrTable = ta.atr(14)(644) = atr14_pct 의 ATR. NULL 조건은 trend_m_ret 와 같음', (AV, 2714, 'float trR2Z = (trR2C0 - trR2CN) / (trR2Atr * math.sqrt(trR2N))')),
-    ('trend_m_dir', T, '중기추세(50) R2 방향 코드(차트 표 2026-12-09 이후 표시): +1 상승 = z ≥ +0.25 / −1 하락 = z ≤ −0.25 / 0 횡보 = 그 사이 (두 경계 포함, 0.25 = ltFlatTol 기본값) / NULL 미준비(trend_m_ret 와 같음, 차트는 \'-\' 회색). 방향은 z, 부호는 ret 로 정하므로 0(횡보)이어도 ret 부호는 있음', (AV, 2715, 'bool trR2Up = trR2Z >= ltFlatTol')),
-    ('trend_l_ret', D, '장기추세(100) R2 N봉 수익률 % = (종가 ÷ 100봉 전 종가 − 1) × 100 (% 단위, 반올림 전 — 차트 표는 math.round(ret × 1000) / 10 소수 1자리). NULL = 미준비(봉 t < 100(원천 첫 봉 기준) · 종가 · 100봉 전 종가 na · 100봉 전 종가 ≤ 0 · ATR(14) na · ATR ≤ 0)', (AV, 2713, 'float trR2Ret = trR2C0 / trR2CN - 1')),
-    ('trend_l_z', D, '장기추세(100) R2 z = (종가 − 100봉 전 종가) ÷ (ATR(14, RMA) × √100). ATR = ltAtrTable = ta.atr(14)(644) = atr14_pct 의 ATR. NULL 조건은 trend_l_ret 와 같음', (AV, 2714, 'float trR2Z = (trR2C0 - trR2CN) / (trR2Atr * math.sqrt(trR2N))')),
-    ('trend_l_dir', T, '장기추세(100) R2 방향 코드(차트 표 2026-12-09 이후 표시): +1 상승 = z ≥ +0.25 / −1 하락 = z ≤ −0.25 / 0 횡보 = 그 사이 (두 경계 포함, 0.25 = ltFlatTol 기본값) / NULL 미준비(trend_l_ret 와 같음, 차트는 \'-\' 회색). 방향은 z, 부호는 ret 로 정하므로 0(횡보)이어도 ret 부호는 있음', (AV, 2715, 'bool trR2Up = trR2Z >= ltFlatTol')),
+    ('trend_s_ret', D, '단기추세(20) R2 N봉 수익률 % = (종가 ÷ 20봉 전 종가 − 1) × 100 (% 단위, 반올림 전 — 차트 표는 math.round(ret × 1000) / 10 소수 1자리). NULL = 미준비(봉 t < 20(원천 첫 봉 기준) · 종가 · 20봉 전 종가 na · 20봉 전 종가 ≤ 0 · ATR(14) na · ATR ≤ 0)', (AV, 2745, 'float trR2Ret = trR2C0 / trR2CN - 1')),
+    ('trend_s_z', D, '단기추세(20) R2 z = (종가 − 20봉 전 종가) ÷ (ATR(14, RMA) × √20). ATR = ltAtrTable = ta.atr(14)(644) = atr14_pct 의 ATR. NULL 조건은 trend_s_ret 와 같음', (AV, 2746, 'float trR2Z = (trR2C0 - trR2CN) / (trR2Atr * math.sqrt(trR2N))')),
+    ('trend_s_dir', T, '단기추세(20) R2 방향 코드(차트 표 2026-12-09 이후 표시): +1 상승 = z ≥ +0.25 / −1 하락 = z ≤ −0.25 / 0 횡보 = 그 사이 (두 경계 포함, 0.25 = ltFlatTol 기본값) / NULL 미준비(trend_s_ret 와 같음, 차트는 \'-\' 회색). 방향은 z, 부호는 ret 로 정하므로 0(횡보)이어도 ret 부호는 있음', (AV, 2747, 'bool trR2Up = trR2Z >= ltFlatTol')),
+    ('trend_m_ret', D, '중기추세(50) R2 N봉 수익률 % = (종가 ÷ 50봉 전 종가 − 1) × 100 (% 단위, 반올림 전 — 차트 표는 math.round(ret × 1000) / 10 소수 1자리). NULL = 미준비(봉 t < 50(원천 첫 봉 기준) · 종가 · 50봉 전 종가 na · 50봉 전 종가 ≤ 0 · ATR(14) na · ATR ≤ 0)', (AV, 2745, 'float trR2Ret = trR2C0 / trR2CN - 1')),
+    ('trend_m_z', D, '중기추세(50) R2 z = (종가 − 50봉 전 종가) ÷ (ATR(14, RMA) × √50). ATR = ltAtrTable = ta.atr(14)(644) = atr14_pct 의 ATR. NULL 조건은 trend_m_ret 와 같음', (AV, 2746, 'float trR2Z = (trR2C0 - trR2CN) / (trR2Atr * math.sqrt(trR2N))')),
+    ('trend_m_dir', T, '중기추세(50) R2 방향 코드(차트 표 2026-12-09 이후 표시): +1 상승 = z ≥ +0.25 / −1 하락 = z ≤ −0.25 / 0 횡보 = 그 사이 (두 경계 포함, 0.25 = ltFlatTol 기본값) / NULL 미준비(trend_m_ret 와 같음, 차트는 \'-\' 회색). 방향은 z, 부호는 ret 로 정하므로 0(횡보)이어도 ret 부호는 있음', (AV, 2747, 'bool trR2Up = trR2Z >= ltFlatTol')),
+    ('trend_l_ret', D, '장기추세(100) R2 N봉 수익률 % = (종가 ÷ 100봉 전 종가 − 1) × 100 (% 단위, 반올림 전 — 차트 표는 math.round(ret × 1000) / 10 소수 1자리). NULL = 미준비(봉 t < 100(원천 첫 봉 기준) · 종가 · 100봉 전 종가 na · 100봉 전 종가 ≤ 0 · ATR(14) na · ATR ≤ 0)', (AV, 2745, 'float trR2Ret = trR2C0 / trR2CN - 1')),
+    ('trend_l_z', D, '장기추세(100) R2 z = (종가 − 100봉 전 종가) ÷ (ATR(14, RMA) × √100). ATR = ltAtrTable = ta.atr(14)(644) = atr14_pct 의 ATR. NULL 조건은 trend_l_ret 와 같음', (AV, 2746, 'float trR2Z = (trR2C0 - trR2CN) / (trR2Atr * math.sqrt(trR2N))')),
+    ('trend_l_dir', T, '장기추세(100) R2 방향 코드(차트 표 2026-12-09 이후 표시): +1 상승 = z ≥ +0.25 / −1 하락 = z ≤ −0.25 / 0 횡보 = 그 사이 (두 경계 포함, 0.25 = ltFlatTol 기본값) / NULL 미준비(trend_l_ret 와 같음, 차트는 \'-\' 회색). 방향은 z, 부호는 ret 로 정하므로 0(횡보)이어도 ret 부호는 있음', (AV, 2747, 'bool trR2Up = trR2Z >= ltFlatTol')),
 ]
 
 KEY = [('ticker', 'VARCHAR'), ('date', 'DATE')]

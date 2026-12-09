@@ -1,6 +1,6 @@
 """추세 확인 R2 9열 DB화 (변경 2026-12-09: "우선 DB화하자. 레거시 추세와 뉴 추세 모두 저장, 엔진도 동기화 후 DB 저장").
 
-- Pine 직역 참조(auto-vwap.pine R2 블록 2709~2716, trendOff = 0, bar_index = t)를 봉 단위 스칼라 루프로 옮겨 엔진(chart_num.trend_r2, numpy)과 비트 단위 대조
+- Pine 직역 참조(auto-vwap.pine R2 블록 2741~2748(구 2709~2716, 2026-12-10 지속 봉 시리즈 추가로 +32줄), trendOff = 0, bar_index = t)를 봉 단위 스칼라 루프로 옮겨 엔진(chart_num.trend_r2, numpy)과 비트 단위 대조
   (여러 시드 × N 20 · 50 · 100, ATR = Pine ta.atr(14) 스칼라 RMA 직역).
 - 경계 z = ±0.25 정확히(포함) · 횡보 · 미준비(t < N · 종가 na · N봉 전 종가 na · ATR na) · 0 가드(N봉 전 종가 ≤ 0 · ATR ≤ 0).
 - test_trend_r2.r2_cell(Pine 표시 직역)과 방향 · 준비 · 표시 % 일관성.
@@ -204,9 +204,9 @@ def test_column_dictionary():
     for k in R2_9:
         assert col[k][0] == ('TINYINT' if k.endswith('_dir') else 'DOUBLE')
     for nm, _ in LENS:
-        assert col[nm + '_ret'][2] == ('VWAP/auto-vwap.pine', 2713, 'float trR2Ret = trR2C0 / trR2CN - 1')
-        assert col[nm + '_z'][2] == ('VWAP/auto-vwap.pine', 2714, 'float trR2Z = (trR2C0 - trR2CN) / (trR2Atr * math.sqrt(trR2N))')
-        assert col[nm + '_dir'][2] == ('VWAP/auto-vwap.pine', 2715, 'bool trR2Up = trR2Z >= ltFlatTol')
+        assert col[nm + '_ret'][2] == ('VWAP/auto-vwap.pine', 2745, 'float trR2Ret = trR2C0 / trR2CN - 1')
+        assert col[nm + '_z'][2] == ('VWAP/auto-vwap.pine', 2746, 'float trR2Z = (trR2C0 - trR2CN) / (trR2Atr * math.sqrt(trR2N))')
+        assert col[nm + '_dir'][2] == ('VWAP/auto-vwap.pine', 2747, 'bool trR2Up = trR2Z >= ltFlatTol')
     note = '(레거시, 2026-12-09 이후 차트 표에는 R2가 덮어씀 — 이 열은 auto-vwap 1185~1293 VWMA 교차 계산값. 2026-12-09 정확도 실측에서 부적합 판정)'
     for k in LEGACY9:
         assert note in col[k][1], k
@@ -219,16 +219,19 @@ def test_column_dictionary():
 
 
 def test_pine_lines():
+    # (2026-12-10 변경: R2 블록 앞에 지속 봉 전역 시리즈 32줄 추가 → R2 줄 +32(2704 → 2736, 2709~2716 → 2741~2748), N 삼항식 4행(200) 추가.
+    #  DB 9열은 N 20 · 50 · 100 그대로(엔진 TREND_R2_LENS 불변 — 200 · 지속 봉 DB화는 이후 단계))
     p = open(PINE, encoding='utf-8').read().split('\n')
     L = lambda n: p[n - 1].strip()
-    assert L(2704) == 'int trR2N = trR2K == 0 ? 20 : trR2K == 1 ? 50 : 100'
+    # (구) assert L(2704) == 'int trR2N = trR2K == 0 ? 20 : trR2K == 1 ? 50 : 100'
+    assert L(2736) == 'int trR2N = trR2K == 0 ? 20 : trR2K == 1 ? 50 : trR2K == 2 ? 100 : 200   // (구: trR2K == 0 ? 20 : trR2K == 1 ? 50 : 100)'
     assert tuple(n for _, n in CN.TREND_R2_LENS) == (20, 50, 100)
-    assert L(2709) == 'float trR2C0 = close[trendOff]' and L(2710) == 'float trR2CN = close[trendOff + trR2N]'
-    assert L(2711) == 'float trR2Atr = ltAtrTable[trendOff]' and p[643] == 'ltAtrTable = ta.atr(14)'
-    assert L(2712) == 'if bar_index >= trendOff + trR2N and not na(trR2C0) and not na(trR2CN) and trR2CN > 0 and not na(trR2Atr) and trR2Atr > 0'
-    assert L(2713) == 'float trR2Ret = trR2C0 / trR2CN - 1'
-    assert L(2714) == 'float trR2Z = (trR2C0 - trR2CN) / (trR2Atr * math.sqrt(trR2N))'
-    assert L(2715) == 'bool trR2Up = trR2Z >= ltFlatTol' and L(2716) == 'bool trR2Dn = not trR2Up and trR2Z <= -ltFlatTol'
+    assert L(2741) == 'float trR2C0 = close[trendOff]' and L(2742) == 'float trR2CN = close[trendOff + trR2N]'
+    assert L(2743) == 'float trR2Atr = ltAtrTable[trendOff]' and p[643] == 'ltAtrTable = ta.atr(14)'
+    assert L(2744) == 'if bar_index >= trendOff + trR2N and not na(trR2C0) and not na(trR2CN) and trR2CN > 0 and not na(trR2Atr) and trR2Atr > 0'
+    assert L(2745) == 'float trR2Ret = trR2C0 / trR2CN - 1'
+    assert L(2746) == 'float trR2Z = (trR2C0 - trR2CN) / (trR2Atr * math.sqrt(trR2N))'
+    assert L(2747) == 'bool trR2Up = trR2Z >= ltFlatTol' and L(2748) == 'bool trR2Dn = not trR2Up and trR2Z <= -ltFlatTol'
     assert p[107].startswith('ltFlatTol = input.float(0.25,') and CN.TREND_R2_TOL == 0.25
 
 
