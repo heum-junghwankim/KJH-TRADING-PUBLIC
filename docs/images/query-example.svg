@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" width="1000" height="350" font-family="-apple-system, 'Segoe UI', 'Noto Sans KR', sans-serif" role="img" aria-label="질의 문장 풀이 예시">
+<rect width="1000" height="350" fill="#ffffff"/>
+<text x="500" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1f3a5f">질의 문장 한 건을 조각으로 풀기</text>
+<text x="20" y="58" font-size="12" fill="#6b7280">사람이 AI 에게 하는 말</text>
+<rect x="20" y="68" width="184" height="60" rx="10" fill="#eef2f7" stroke="#1f3a5f"/>
+<text x="112" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">코스피에서</text>
+<path d="M112 132 L112 160 M106 154 L112 160 L118 154" fill="none" stroke="#6b7280" stroke-width="2"/>
+<rect x="214" y="68" width="184" height="60" rx="10" fill="#e6f4f1" stroke="#2a7f7f"/>
+<text x="306" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#1d5f5f">VRVP 50·100·200</text>
+<text x="306" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#1d5f5f">위치가 모두 1~5인 날</text>
+<path d="M306 132 L306 160 M300 154 L306 160 L312 154" fill="none" stroke="#6b7280" stroke-width="2"/>
+<rect x="408" y="68" width="184" height="60" rx="10" fill="#e6f4f1" stroke="#2a7f7f"/>
+<text x="500" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#1d5f5f">종가에 사서</text>
+<path d="M500 132 L500 160 M494 154 L500 160 L506 154" fill="none" stroke="#6b7280" stroke-width="2"/>
+<rect x="602" y="68" width="184" height="60" rx="10" fill="#fdf3e3" stroke="#b45f06"/>
+<text x="694" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#8a4604">ATR 1:1 · 1:2 · 1:3</text>
+<text x="694" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#8a4604">으로 백테스트해줘</text>
+<path d="M694 132 L694 160 M688 154 L694 160 L700 154" fill="none" stroke="#6b7280" stroke-width="2"/>
+<rect x="796" y="68" width="184" height="60" rx="10" fill="#eef2f7" stroke="#1f3a5f"/>
+<text x="888" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">시장 국면별로도</text>
+<text x="888" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">보여줘</text>
+<path d="M888 132 L888 160 M882 154 L888 160 L894 154" fill="none" stroke="#6b7280" stroke-width="2"/>
+<text x="20" y="182" font-size="12" fill="#6b7280">AI 가 읽는 항목</text>
+<rect x="20" y="190" width="184" height="125" rx="10" fill="#ffffff" stroke="#1f3a5f"/>
+<text x="34" y="214" font-size="13" font-weight="700" fill="#1f3a5f">대상 · 유니버스</text>
+<text x="34" y="235" font-size="12" fill="#374151">symbols</text>
+<text x="34" y="256" font-size="12" fill="#374151">코스피/코스닥 = 코스피</text>
+<rect x="214" y="190" width="184" height="125" rx="10" fill="#ffffff" stroke="#2a7f7f"/>
+<text x="228" y="214" font-size="13" font-weight="700" fill="#1d5f5f">신호 조건 · VRVP</text>
+<text x="228" y="235" font-size="12" fill="#374151">vrvp50_pos</text>
+<text x="228" y="256" font-size="12" fill="#374151">vrvp100_pos</text>
+<text x="228" y="277" font-size="12" fill="#374151">vrvp200_pos 모두 1~5</text>
+<rect x="408" y="190" width="184" height="125" rx="10" fill="#ffffff" stroke="#2a7f7f"/>
+<text x="422" y="214" font-size="13" font-weight="700" fill="#1d5f5f">진입</text>
+<text x="422" y="235" font-size="12" fill="#374151">요청에서 정한 가격</text>
+<text x="422" y="256" font-size="12" fill="#374151">이 문장: 신호일 종가</text>
+<text x="422" y="277" font-size="12" fill="#374151">bars_daily.c (수정주가)</text>
+<rect x="602" y="190" width="184" height="125" rx="10" fill="#ffffff" stroke="#b45f06"/>
+<text x="616" y="214" font-size="13" font-weight="700" fill="#8a4604">청산</text>
+<text x="616" y="235" font-size="12" fill="#374151">ATR14 = atr14_pct</text>
+<text x="616" y="256" font-size="12" fill="#374151">x 종가 ÷ 100</text>
+<text x="616" y="277" font-size="12" fill="#374151">손절 1R · 익절 1 · 2 · 3R</text>
+<rect x="796" y="190" width="184" height="125" rx="10" fill="#ffffff" stroke="#1f3a5f"/>
+<text x="810" y="214" font-size="13" font-weight="700" fill="#1f3a5f">시장 국면</text>
+<text x="810" y="235" font-size="12" fill="#374151">지수 ETF 069500</text>
+<text x="810" y="256" font-size="12" fill="#374151">trend_l_dir</text>
+<text x="810" y="277" font-size="12" fill="#374151">+1 상승 · 0 횡보 · -1 하락</text>
+<text x="500" y="338" text-anchor="middle" font-size="12" fill="#6b7280">값 범위와 코드값은 BACKTEST_QUERY_GUIDE 의 항목 표에서 확인합니다 (예시 문장 · 숫자는 설명용)</text>
+</svg>

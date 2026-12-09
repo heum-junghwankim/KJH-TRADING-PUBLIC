@@ -68,6 +68,16 @@ export KRX_OPENAPI_KEY="발급받은_인증키"                 # 값은 화면 
 .venv/bin/python research/db/build.py                      # 3) 지표 계산 + DB 생성
 ```
 
+## 백테스트 질의
+
+![질의 흐름](docs/images/query-flow.svg)
+
+"VRVP 위치가 낮고 MACD 가 골든인 날 종가에 사서 ATR 1:1 · 1:2 · 1:3 으로 백테스트해줘" 처럼 **SQL 이 아니라 문장으로** 묻습니다. AI 가 문장을 DB 열 조건으로 바꿔 신호(조건 충족 종목 · 날짜)를 찾고, 요청에서 정한 진입가(기본 예: 신호일 종가) · ATR 손절/익절로 결과표를 만듭니다.
+
+- 말할 수 있는 항목은 11그룹입니다: 가격 · 기본, 추세(R2), Auto VWAP, Volume-Pressure, Triple-Stochastic, RSI, BBW, MACD, VRVP, 시장 국면, 유니버스 · 종목.
+- 그룹별 열 이름 · 값의 뜻 · 문장 조각과 실제 예시 6개, 좋은 질문 팁은 [`docs/BACKTEST_QUERY_GUIDE.md`](docs/BACKTEST_QUERY_GUIDE.md) 입니다.
+- 계산 규칙은 [`docs/BACKTEST_REQUEST.md`](docs/BACKTEST_REQUEST.md) 가 기준입니다.
+
 ## 백테스트 결과표 읽는 법
 
 DB 를 만든 뒤 AI(Claude Code 등)에게 "이 조건으로 사서 ATR 기준 손절/익절 백테스트해줘" 하고 요청하면 연도 x R:R 표와 시장 국면 x R:R 표로 답합니다. 요청법 · 계산 규칙은 [`docs/BACKTEST_REQUEST.md`](docs/BACKTEST_REQUEST.md), 예시 표 · 열 설명 전체는 [`docs/BACKTEST_RESULT_GUIDE.md`](docs/BACKTEST_RESULT_GUIDE.md) 입니다.
@@ -76,7 +86,7 @@ DB 를 만든 뒤 AI(Claude Code 등)에게 "이 조건으로 사서 ATR 기준 
 
 ![R:R 그림](docs/images/rr.svg)
 
-- 손절 1R 아래, 익절 1R · 2R · 3R 위. 1R 은 진입일 ATR(14) 만큼의 가격 폭입니다.
+- 손절 1R 아래, 익절 1R · 2R · 3R 위. 1R 은 ATR(14) 만큼의 가격 폭입니다(종가 진입이면 진입일, 다음 날 시가 진입이면 신호일 ATR).
 - 본전이 되는 승률은 1:1 은 50%, 1:2 는 약 33.3%, 1:3 은 25% 입니다.
 
 ### 시장 국면이란
@@ -86,9 +96,9 @@ DB 를 만든 뒤 AI(Claude Code 등)에게 "이 조건으로 사서 ATR 기준 
 - 신호일에 그 시장의 지수 대용 ETF(코스피 069500, 코스닥 229200) 장기추세로 상승 · 횡보 · 하락을 나눕니다.
 - 100 봉이 안 쌓였거나 값이 없으면 미준비입니다.
 
-### 결과표 한 행 읽기
+### 결과표 읽기 (시장 국면별 예시)
 
-![결과표 한 행 읽기](docs/images/result-table.svg)
+![결과표 읽기 (시장 국면별 예시)](docs/images/result-table.svg)
 
 - **승률만 보지 말고** 평균 R 과 비용포함 평균수익(왕복 0.25%p 차감)을 함께 봅니다.
 - 진입 30건 미만 칸은 '표본 부족'이라 결론을 내리지 않습니다. 조건을 많이 돌려 좋은 것만 고르면 우연에 속습니다.
@@ -97,6 +107,7 @@ DB 를 만든 뒤 AI(Claude Code 등)에게 "이 조건으로 사서 ATR 기준 
 ## 문서
 
 - [`docs/KRX_DB_LOAD_GUIDE.md`](docs/KRX_DB_LOAD_GUIDE.md): KRX OpenAPI 가입 · 인증키 · DB 적재 · 일일 갱신 · 문제 해결 · 한계
+- [`docs/BACKTEST_QUERY_GUIDE.md`](docs/BACKTEST_QUERY_GUIDE.md): 백테스트 질의 — 질의 항목 그룹별 정의 · 문장형 예시 6개 · 좋은 질문 팁
 - [`docs/BACKTEST_REQUEST.md`](docs/BACKTEST_REQUEST.md): AI 에게 백테스트 요청하는 법, 계산 규칙, 표 양식
 - [`docs/BACKTEST_RESULT_GUIDE.md`](docs/BACKTEST_RESULT_GUIDE.md): 예시 결과표 · 열마다 쉬운 설명 · 읽는 순서와 주의
 - [`docs/INDICATORS_GUIDE.md`](docs/INDICATORS_GUIDE.md): 지표 6종과 DB 열 그룹 쉬운 설명(초보자용)

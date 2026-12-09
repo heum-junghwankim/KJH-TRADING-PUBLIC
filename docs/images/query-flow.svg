@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" font-family="-apple-system, 'Segoe UI', 'Noto Sans KR', sans-serif" role="img" aria-label="백테스트 질의 흐름">
+<rect width="1000" height="300" fill="#ffffff"/>
+<text x="500" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1f3a5f">문장 한 줄이 결과표가 되기까지</text>
+<rect x="20" y="60" width="168" height="100" rx="12" fill="#eef2f7" stroke="#1f3a5f"/>
+<text x="104" y="92" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f">① 조건(질의)</text>
+<text x="104" y="120" text-anchor="middle" font-size="13" fill="#374151">사람이 AI 에게</text>
+<text x="104" y="140" text-anchor="middle" font-size="13" fill="#374151">문장으로 말함</text>
+<path d="M192 110 L214 110 M208 104 L214 110 L208 116" fill="none" stroke="#6b7280" stroke-width="2"/>
+<rect x="218" y="60" width="168" height="100" rx="12" fill="#e6f4f1" stroke="#2a7f7f"/>
+<text x="302" y="92" text-anchor="middle" font-size="16" font-weight="700" fill="#1d5f5f">② 신호</text>
+<text x="302" y="120" text-anchor="middle" font-size="13" fill="#374151">조건을 만족한</text>
+<text x="302" y="140" text-anchor="middle" font-size="13" fill="#374151">종목 · 날짜</text>
+<path d="M390 110 L412 110 M406 104 L412 110 L406 116" fill="none" stroke="#6b7280" stroke-width="2"/>
+<rect x="416" y="60" width="168" height="100" rx="12" fill="#e6f4f1" stroke="#2a7f7f"/>
+<text x="500" y="92" text-anchor="middle" font-size="16" font-weight="700" fill="#1d5f5f">③ 진입</text>
+<text x="500" y="120" text-anchor="middle" font-size="13" fill="#374151">요청에서 정한 가격</text>
+<text x="500" y="140" text-anchor="middle" font-size="13" fill="#374151">예: 종가 · 다음 날 시가</text>
+<path d="M588 110 L610 110 M604 104 L610 110 L604 116" fill="none" stroke="#6b7280" stroke-width="2"/>
+<rect x="614" y="60" width="168" height="100" rx="12" fill="#fdf3e3" stroke="#b45f06"/>
+<text x="698" y="92" text-anchor="middle" font-size="16" font-weight="700" fill="#8a4604">④ 청산</text>
+<text x="698" y="120" text-anchor="middle" font-size="13" fill="#374151">ATR 손절 1R,</text>
+<text x="698" y="140" text-anchor="middle" font-size="13" fill="#374151">익절 1R · 2R · 3R</text>
+<path d="M786 110 L808 110 M802 104 L808 110 L802 116" fill="none" stroke="#6b7280" stroke-width="2"/>
+<rect x="812" y="60" width="168" height="100" rx="12" fill="#eef2f7" stroke="#1f3a5f"/>
+<text x="896" y="92" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f">⑤ 결과표</text>
+<text x="896" y="120" text-anchor="middle" font-size="13" fill="#374151">연도 x R:R 표</text>
+<text x="896" y="140" text-anchor="middle" font-size="13" fill="#374151">국면 x R:R 표</text>
+<rect x="20" y="190" width="366" height="44" rx="8" fill="#ffffff" stroke="#2a7f7f" stroke-dasharray="5 4"/>
+<text x="203" y="217" text-anchor="middle" font-size="13" fill="#1d5f5f">ind_daily · ind_weekly 열 값으로 판정</text>
+<rect x="416" y="190" width="366" height="44" rx="8" fill="#ffffff" stroke="#b45f06" stroke-dasharray="5 4"/>
+<text x="599" y="217" text-anchor="middle" font-size="13" fill="#8a4604">bars_daily 수정주가로 체결 판정</text>
+<rect x="812" y="190" width="168" height="44" rx="8" fill="#ffffff" stroke="#1f3a5f" stroke-dasharray="5 4"/>
+<text x="896" y="217" text-anchor="middle" font-size="13" fill="#1f3a5f">건수 · 승률 · 평균 R</text>
+<text x="500" y="270" text-anchor="middle" font-size="12" fill="#6b7280">계산 규칙(진입가 설정 · ATR 손절/익절 · 보유 중 신호 제외 · 왕복 비용)은 BACKTEST_REQUEST 문서가 기준입니다</text>
+</svg>

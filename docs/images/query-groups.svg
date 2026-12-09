@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" font-family="-apple-system, 'Segoe UI', 'Noto Sans KR', sans-serif" role="img" aria-label="질의 항목 그룹 지도">
+<rect width="1000" height="440" fill="#ffffff"/>
+<text x="500" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1f3a5f">질의에 쓸 수 있는 항목 11그룹</text>
+<rect x="20" y="50" width="225" height="100" rx="10" fill="#eef2f7" stroke="#1f3a5f"/>
+<text x="36" y="80" font-size="15" font-weight="700" fill="#1f3a5f">가격 · 기본</text>
+<text x="36" y="108" font-size="12" fill="#374151">종가 · 거래량 · 거래대금</text>
+<text x="36" y="130" font-size="12" fill="#374151">atr14_pct · 고저 변동폭</text>
+<rect x="265" y="50" width="225" height="100" rx="10" fill="#eef2f7" stroke="#1f3a5f"/>
+<text x="281" y="80" font-size="15" font-weight="700" fill="#1f3a5f">추세 (R2)</text>
+<text x="281" y="108" font-size="12" fill="#374151">20 · 50 · 100봉 추세</text>
+<text x="281" y="130" font-size="12" fill="#374151">trend_*_ret · z · dir</text>
+<rect x="510" y="50" width="225" height="100" rx="10" fill="#e6f4f1" stroke="#2a7f7f"/>
+<text x="526" y="80" font-size="15" font-weight="700" fill="#1d5f5f">Auto VWAP</text>
+<text x="526" y="108" font-size="12" fill="#374151">VWAP · 밴드 · VWMA</text>
+<text x="526" y="130" font-size="12" fill="#374151">Sonar · T/D · D/E 교차</text>
+<rect x="755" y="50" width="225" height="100" rx="10" fill="#e6f4f1" stroke="#2a7f7f"/>
+<text x="771" y="80" font-size="15" font-weight="700" fill="#1d5f5f">Volume-Pressure</text>
+<text x="771" y="108" font-size="12" fill="#374151">매수/매도 압력 비율</text>
+<text x="771" y="130" font-size="12" fill="#374151">vpt_dir · vpt_sma</text>
+<rect x="20" y="166" width="225" height="100" rx="10" fill="#e6f4f1" stroke="#2a7f7f"/>
+<text x="36" y="196" font-size="15" font-weight="700" fill="#1d5f5f">Triple-Stochastic</text>
+<text x="36" y="224" font-size="12" fill="#374151">Fast · Mid · Slow K</text>
+<text x="36" y="246" font-size="12" fill="#374151">stoch_wave 배경</text>
+<rect x="265" y="166" width="225" height="100" rx="10" fill="#e6f4f1" stroke="#2a7f7f"/>
+<text x="281" y="196" font-size="15" font-weight="700" fill="#1d5f5f">RSI</text>
+<text x="281" y="224" font-size="12" fill="#374151">rsi · rsi_signal</text>
+<text x="281" y="246" font-size="12" fill="#374151">골드/데드 전환가 %</text>
+<rect x="510" y="166" width="225" height="100" rx="10" fill="#e6f4f1" stroke="#2a7f7f"/>
+<text x="526" y="196" font-size="15" font-weight="700" fill="#1d5f5f">BBW</text>
+<text x="526" y="224" font-size="12" fill="#374151">폭 · 폭 이동평균</text>
+<text x="526" y="246" font-size="12" fill="#374151">스퀴즈 · 색 코드</text>
+<rect x="755" y="166" width="225" height="100" rx="10" fill="#e6f4f1" stroke="#2a7f7f"/>
+<text x="771" y="196" font-size="15" font-weight="700" fill="#1d5f5f">MACD</text>
+<text x="771" y="224" font-size="12" fill="#374151">macd · signal · hist</text>
+<text x="771" y="246" font-size="12" fill="#374151">히스토그램 색 · 골드/데드 %</text>
+<rect x="20" y="282" width="225" height="100" rx="10" fill="#e6f4f1" stroke="#2a7f7f"/>
+<text x="36" y="312" font-size="15" font-weight="700" fill="#1d5f5f">VRVP</text>
+<text x="36" y="340" font-size="12" fill="#374151">50 · 100 · 200 위치</text>
+<text x="36" y="362" font-size="12" fill="#374151">POC 거리 · 박스 터치</text>
+<rect x="265" y="282" width="225" height="100" rx="10" fill="#fdf3e3" stroke="#b45f06"/>
+<text x="281" y="312" font-size="15" font-weight="700" fill="#8a4604">시장 국면</text>
+<text x="281" y="340" font-size="12" fill="#374151">지수 ETF 069500 · 229200</text>
+<text x="281" y="362" font-size="12" fill="#374151">trend_l_dir</text>
+<rect x="510" y="282" width="225" height="100" rx="10" fill="#fdf3e3" stroke="#b45f06"/>
+<text x="526" y="312" font-size="15" font-weight="700" fill="#8a4604">유니버스 · 종목</text>
+<text x="526" y="340" font-size="12" fill="#374151">시장 · 섹터 · 종목유형</text>
+<text x="526" y="362" font-size="12" fill="#374151">관리종목 · 거래대금</text>
+<rect x="755" y="282" width="225" height="100" rx="10" fill="#ffffff" stroke="#6b7280" stroke-dasharray="5 4"/>
+<text x="771" y="312" font-size="15" font-weight="700" fill="#374151">일봉 / 주봉</text>
+<text x="771" y="340" font-size="12" fill="#374151">일봉 = ind_daily</text>
+<text x="771" y="362" font-size="12" fill="#374151">주봉 = ind_weekly (열 같음)</text>
+<text x="500" y="418" text-anchor="middle" font-size="12" fill="#6b7280">청록 = TradingView 지표 열 · 파랑 = 가격 · 추세 · 주황 = 시장 · 종목 구분 (열 사전: research/db/README.md)</text>
+</svg>

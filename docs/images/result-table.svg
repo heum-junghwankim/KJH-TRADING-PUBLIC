@@ -1,30 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" font-family="-apple-system, 'Segoe UI', 'Noto Sans KR', sans-serif" role="img" aria-label="결과표 한 행을 열별로 설명">
-<rect width="1000" height="400" fill="#ffffff"/>
-<text x="500" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#1f3a5f">결과표 한 행 읽기 (예시 값, 실제 성과 아님)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 495" width="1000" height="495" font-family="-apple-system, 'Segoe UI', 'Noto Sans KR', sans-serif" role="img" aria-label="결과표를 시장 국면별 예시로 설명">
+<rect width="1000" height="495" fill="#ffffff"/>
+<text x="500" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#1f3a5f">결과표 읽기 - 시장 국면별 예시 (예시 값, 실제 성과 아님)</text>
 <g font-size="12" text-anchor="middle">
-<rect x="20" y="150" width="960" height="30" fill="#eef2f7" stroke="#1f3a5f"/>
-<rect x="20" y="180" width="960" height="34" fill="#ffffff" stroke="#1f3a5f"/>
-<g fill="#1f3a5f" font-weight="700" y="170">
-<text x="55" y="170">연도</text><text x="115" y="170">R:R</text><text x="180" y="170">1R 평균</text><text x="265" y="170">신호</text><text x="355" y="170">진입</text><text x="445" y="170">익절</text><text x="535" y="170">손절</text><text x="605" y="170">미청산</text><text x="670" y="170">승률</text><text x="740" y="170">평균수익</text><text x="815" y="170">비용포함</text><text x="885" y="170">평균 R</text><text x="935" y="170">일수</text>
-</g>
+<rect x="20" y="190" width="960" height="30" fill="#eef2f7" stroke="#1f3a5f"/>
+<rect x="20" y="220" width="960" height="32" fill="#ffffff" stroke="#1f3a5f"/>
+<rect x="20" y="252" width="960" height="32" fill="#ffffff" stroke="#1f3a5f"/>
+<rect x="20" y="284" width="960" height="32" fill="#ffffff" stroke="#1f3a5f"/>
+<g fill="#1f3a5f" font-weight="700"><text x="50" y="210">국면</text><text x="108" y="210">R:R</text><text x="165" y="210">1R 평균</text><text x="255" y="210">신호</text><text x="350" y="210">진입</text><text x="445" y="210">익절</text><text x="540" y="210">손절</text><text x="612" y="210">미청산</text><text x="673" y="210">승률</text><text x="740" y="210">평균수익</text><text x="815" y="210">비용포함</text><text x="880" y="210">평균 R</text><text x="940" y="210">일수</text></g>
 <g fill="#111827" font-size="13">
-<text x="55" y="202">2025</text><text x="115" y="202">1:1</text><text x="180" y="202">3.80%</text><text x="265" y="202">300 (1.22)</text><text x="355" y="202">200 (0.82)</text><text x="445" y="202">78 (0.32)</text><text x="535" y="202">120 (0.49)</text><text x="605" y="202">2</text><text x="670" y="202">39.4%</text><text x="740" y="202">-0.81%</text><text x="815" y="202">-1.06%</text><text x="885" y="202">-0.21</text><text x="935" y="202">6.9 / 10.8</text>
-</g>
-</g>
+<text x="50" y="241">상승</text><text x="108" y="241">1:1</text><text x="165" y="241">3.50%</text><text x="255" y="241">230 (1.28)</text><text x="350" y="241">150 (0.83)</text><text x="445" y="241">66 (0.37)</text><text x="540" y="241">81 (0.45)</text><text x="612" y="241">3</text><text x="673" y="241">44.9%</text><text x="740" y="241">-0.36%</text><text x="815" y="241">-0.61%</text><text x="880" y="241">-0.10</text><text x="940" y="241">6.5 / 12.0</text>
+<text x="50" y="273">횡보</text><text x="108" y="273">1:1</text><text x="165" y="273">3.70%</text><text x="255" y="273">190 (1.12)</text><text x="350" y="273">120 (0.71)</text><text x="445" y="273">46 (0.27)</text><text x="540" y="273">72 (0.42)</text><text x="612" y="273">2</text><text x="673" y="273">39.0%</text><text x="740" y="273">-0.82%</text><text x="815" y="273">-1.07%</text><text x="880" y="273">-0.22</text><text x="940" y="273">7.2 / 10.5</text>
+<text x="50" y="305">하락</text><text x="108" y="305">1:1</text><text x="165" y="305">4.00%</text><text x="255" y="305">130 (0.96)</text><text x="350" y="305">90 (0.67)</text><text x="445" y="305">30 (0.22)</text><text x="540" y="305">58 (0.43)</text><text x="612" y="305">2</text><text x="673" y="305">34.1%</text><text x="740" y="305">-1.27%</text><text x="815" y="305">-1.52%</text><text x="880" y="305">-0.32</text><text x="940" y="305">7.8 / 9.4</text>
+</g></g>
 <g font-size="12" fill="#374151">
-<line x1="180" y1="150" x2="180" y2="105" stroke="#2a7f7f"/><text x="180" y="95" text-anchor="middle" fill="#1d5f5f" font-weight="700">1R 평균</text><text x="180" y="62" text-anchor="middle">진입가 대비 ATR(14) %</text><text x="180" y="78" text-anchor="middle">클수록 많이 출렁임</text>
-<line x1="310" y1="150" x2="310" y2="105" stroke="#2a7f7f"/><text x="310" y="95" text-anchor="middle" fill="#1d5f5f" font-weight="700">신호 → 진입</text><text x="310" y="62" text-anchor="middle">보유 중 신호는 무시하고</text><text x="310" y="78" text-anchor="middle">실제로 산 횟수가 진입</text>
-<line x1="490" y1="150" x2="490" y2="105" stroke="#2a7f7f"/><text x="490" y="95" text-anchor="middle" fill="#1d5f5f" font-weight="700">익절 · 손절</text><text x="490" y="62" text-anchor="middle">먼저 닿은 쪽의 건수</text><text x="490" y="78" text-anchor="middle">(일평균) = 건수 ÷ 거래일</text>
-<line x1="670" y1="150" x2="670" y2="105" stroke="#b45f06"/><text x="670" y="95" text-anchor="middle" fill="#8a4604" font-weight="700">승률</text><text x="670" y="62" text-anchor="middle">익절 ÷ (익절 + 손절)</text><text x="670" y="78" text-anchor="middle">미청산 제외</text>
-<line x1="815" y1="150" x2="815" y2="105" stroke="#b45f06"/><text x="815" y="95" text-anchor="middle" fill="#8a4604" font-weight="700">비용포함</text><text x="815" y="62" text-anchor="middle">평균수익 − 0.25%p</text><text x="815" y="78" text-anchor="middle">(수수료 · 세금)</text>
+<line x1="165" y1="190" x2="165" y2="105" stroke="#2a7f7f"/><text x="165" y="95" text-anchor="middle" fill="#1d5f5f" font-weight="700">1R 평균</text><text x="165" y="62" text-anchor="middle">진입가 대비 ATR(14) %</text><text x="165" y="78" text-anchor="middle">클수록 많이 출렁임</text>
+<line x1="310" y1="190" x2="310" y2="105" stroke="#2a7f7f"/><text x="310" y="95" text-anchor="middle" fill="#1d5f5f" font-weight="700">신호 → 진입</text><text x="310" y="62" text-anchor="middle">보유 중 신호는 무시하고</text><text x="310" y="78" text-anchor="middle">실제로 산 횟수가 진입</text>
+<line x1="490" y1="190" x2="490" y2="105" stroke="#2a7f7f"/><text x="490" y="95" text-anchor="middle" fill="#1d5f5f" font-weight="700">익절 · 손절</text><text x="490" y="62" text-anchor="middle">먼저 닿은 쪽의 건수</text><text x="490" y="78" text-anchor="middle">(괄호는 일평균)</text>
+<line x1="673" y1="190" x2="673" y2="105" stroke="#b45f06"/><text x="673" y="95" text-anchor="middle" fill="#8a4604" font-weight="700">승률</text><text x="673" y="62" text-anchor="middle">익절 ÷ (익절 + 손절)</text><text x="673" y="78" text-anchor="middle">미청산 제외</text>
+<line x1="815" y1="190" x2="815" y2="105" stroke="#b45f06"/><text x="815" y="95" text-anchor="middle" fill="#8a4604" font-weight="700">비용포함</text><text x="815" y="62" text-anchor="middle">평균수익 − 0.25%p</text><text x="815" y="78" text-anchor="middle">(수수료 · 세금)</text>
+<line x1="50" y1="316" x2="50" y2="335" stroke="#2a7f7f"/><text x="20" y="350" text-anchor="start" fill="#1d5f5f" font-weight="700">국면</text><text x="20" y="368" text-anchor="start">그날 시장 지수 ETF</text><text x="20" y="384" text-anchor="start">장기추세로 나눔</text>
+<line x1="300" y1="316" x2="300" y2="335" stroke="#2a7f7f"/><text x="300" y="350" text-anchor="middle" fill="#1d5f5f" font-weight="700">일평균</text><text x="300" y="368" text-anchor="middle">= 건수 ÷ 그 국면의</text><text x="300" y="384" text-anchor="middle">거래일 수</text>
+<line x1="612" y1="316" x2="612" y2="335" stroke="#2a7f7f"/><text x="612" y="350" text-anchor="middle" fill="#1d5f5f" font-weight="700">미청산</text><text x="612" y="368" text-anchor="middle">DB 최신일까지</text><text x="612" y="384" text-anchor="middle">어느 쪽도 안 닿음</text>
+<line x1="880" y1="316" x2="880" y2="335" stroke="#b45f06"/><text x="880" y="350" text-anchor="middle" fill="#8a4604" font-weight="700">평균 R</text><text x="880" y="368" text-anchor="middle">0 보다 커야</text><text x="880" y="384" text-anchor="middle">평균적으로 벎</text>
+<line x1="940" y1="316" x2="940" y2="405" stroke="#2a7f7f"/><text x="980" y="420" text-anchor="end" fill="#1d5f5f" font-weight="700">익절일 / 손절일</text><text x="980" y="438" text-anchor="end">청산까지 평균 거래일</text>
 </g>
-<g font-size="12" fill="#374151">
-<line x1="885" y1="214" x2="885" y2="255" stroke="#b45f06"/>
-<text x="885" y="272" text-anchor="middle" fill="#8a4604" font-weight="700">평균 R</text><text x="885" y="290" text-anchor="middle">0 보다 커야</text><text x="885" y="306" text-anchor="middle">평균적으로 벎</text>
-<line x1="935" y1="214" x2="935" y2="330" stroke="#2a7f7f"/>
-<text x="935" y="348" text-anchor="middle" fill="#1d5f5f" font-weight="700">익절일 / 손절일</text><text x="935" y="366" text-anchor="middle">청산까지 평균 거래일</text>
-<line x1="605" y1="214" x2="605" y2="255" stroke="#2a7f7f"/>
-<text x="605" y="272" text-anchor="middle" fill="#1d5f5f" font-weight="700">미청산</text><text x="605" y="290" text-anchor="middle">DB 최신일까지</text><text x="605" y="306" text-anchor="middle">어느 쪽도 안 닿음</text>
-</g>
-<text x="400" y="360" text-anchor="middle" font-size="12" fill="#6b7280">2025 년 1:1 행. 진입 = 익절 + 손절 + 미청산</text>
+<text x="500" y="468" text-anchor="middle" font-size="12" fill="#6b7280">국면 세 줄의 신호 · 진입 · 익절 · 손절 · 미청산을 더하면 전체(연도 표 1:1 행) 합과 같습니다</text>
+<text x="500" y="484" text-anchor="middle" font-size="12" fill="#6b7280">1:1 행만 표시. 진입 = 익절 + 손절 + 미청산</text>
 </svg>

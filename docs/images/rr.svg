@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" font-family="-apple-system, 'Segoe UI', 'Noto Sans KR', sans-serif" role="img" aria-label="R:R 그림: 손절 1R 아래, 익절 1R 2R 3R 위">
 <rect width="900" height="380" fill="#ffffff"/>
-<text x="450" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1f3a5f">R:R = 손절 폭 대비 익절 폭 (1R = 진입일 ATR(14))</text>
+<text x="450" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1f3a5f">R:R = 손절 폭 대비 익절 폭 (1R = ATR(14) 폭)</text>
 <g font-size="14">
 <rect x="60" y="48" width="400" height="30" fill="#e6f4f1"/><line x1="60" y1="70" x2="460" y2="70" stroke="#2a7f7f" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="70" y="62" fill="#1d5f5f" font-weight="700">익절 3R (1:3)</text>
@@ -9,7 +9,7 @@
 <rect x="60" y="178" width="400" height="30" fill="#e6f4f1"/><line x1="60" y1="200" x2="460" y2="200" stroke="#2a7f7f" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="70" y="192" fill="#1d5f5f" font-weight="700">익절 1R (1:1)</text>
 <line x1="60" y1="250" x2="460" y2="250" stroke="#1f3a5f" stroke-width="3"/>
-<text x="70" y="244" fill="#1f3a5f" font-weight="700">진입가 (신호일 종가)</text>
+<text x="70" y="244" fill="#1f3a5f" font-weight="700">진입가 (요청에서 정함)</text>
 <rect x="60" y="278" width="400" height="30" fill="#fdf3e3"/><line x1="60" y1="300" x2="460" y2="300" stroke="#b45f06" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="70" y="292" fill="#8a4604" font-weight="700">손절 1R (아래)</text>
 <line x1="440" y1="250" x2="440" y2="70" stroke="#6b7280" stroke-width="2"/>
