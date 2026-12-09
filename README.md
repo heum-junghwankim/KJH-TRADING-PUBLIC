@@ -68,15 +68,49 @@ export KRX_OPENAPI_KEY="발급받은_인증키"                 # 값은 화면 
 .venv/bin/python research/db/build.py                      # 3) 지표 계산 + DB 생성
 ```
 
-## 백테스트 질의
+## 백테스트 질의 프로세스
 
 ![질의 흐름](docs/images/query-flow.svg)
 
-"VRVP 위치가 낮고 MACD 가 골든인 날 종가에 사서 ATR 1:1 · 1:2 · 1:3 으로 백테스트해줘" 처럼 **SQL 이 아니라 문장으로** 묻습니다. AI 가 문장을 DB 열 조건으로 바꿔 신호(조건 충족 종목 · 날짜)를 찾고, 요청에서 정한 진입가(기본 예: 신호일 종가) · ATR 손절/익절로 결과표를 만듭니다.
+질의는 아래 순서로 처리됩니다. 사용하는 표 · 열은 [`docs/BACKTEST_REQUEST.md`](docs/BACKTEST_REQUEST.md) 2~3절 기준입니다.
+
+1. **문장**: 사람이 SQL 이 아니라 문장으로 묻습니다.
+2. **DB 열 조건**: AI 가 문장을 `ind_daily` 의 열 조건으로 바꿉니다(예: MACD 골든 = `macd > macd_signal`, VRVP 위치 = `vrvp50_pos` · `vrvp100_pos` · `vrvp200_pos`). 대상 시장은 `symbols."코스피/코스닥"` 으로 거릅니다.
+3. **신호**: 조건을 만족하는 (종목, 날짜)를 찾습니다.
+4. **진입가**: 요청에서 정한 가격입니다. 기본 예는 신호일 종가(`bars_daily.c`, 수정주가)입니다.
+5. **ATR 손절/익절 청산**: 1R = ATR(14) = `ind_daily.atr14_pct` × 종가 ÷ 100. 손절 = 진입가 − 1R, 익절 = 진입가 + k × 1R(k = 1 · 2 · 3). 진입 다음 날부터 `bars_daily` 의 고가 · 저가로 먼저 닿는 선을 찾습니다.
+6. **결과표**: 연도 x R:R 표와, 신호일 시장 지수 대용 ETF 의 `ind_daily.trend_l_dir` 로 나눈 시장 국면 x R:R 표를 만듭니다.
 
 - 말할 수 있는 항목은 11그룹입니다: 가격 · 기본, 추세(R2), Auto VWAP, Volume-Pressure, Triple-Stochastic, RSI, BBW, MACD, VRVP, 시장 국면, 유니버스 · 종목.
 - 그룹별 열 이름 · 값의 뜻 · 문장 조각과 실제 예시 6개, 좋은 질문 팁은 [`docs/BACKTEST_QUERY_GUIDE.md`](docs/BACKTEST_QUERY_GUIDE.md) 입니다.
 - 계산 규칙은 [`docs/BACKTEST_REQUEST.md`](docs/BACKTEST_REQUEST.md) 가 기준입니다.
+
+## 실제 질의 예시
+
+"VRVP 위치가 낮고 MACD 가 골든인 날 종가에 사서 ATR 1:1 · 1:2 · 1:3 으로 백테스트해줘" 처럼 **SQL 이 아니라 문장으로** 묻습니다. AI 가 문장을 DB 열 조건으로 바꿔 신호(조건 충족 종목 · 날짜)를 찾고, 요청에서 정한 진입가(기본 예: 신호일 종가) · ATR 손절/익절로 결과표를 만듭니다.
+
+![질의 개념](docs/images/query-concept.svg)
+
+![질의 문장 풀이](docs/images/query-example.svg)
+
+**위 문장의 열 조건** ([`BACKTEST_QUERY_GUIDE.md`](docs/BACKTEST_QUERY_GUIDE.md) 2-8 · 2-9 정의):
+
+| 문장 조각 | 열 · 값 |
+| --- | --- |
+| VRVP 위치가 낮다 | `vrvp50_pos` · `vrvp100_pos` · `vrvp200_pos` 가 모두 1~5 (0 = 저점, 100 = 고점) |
+| MACD 가 골든 | `macd > macd_signal` |
+| 종가에 사서 | 진입 = 신호일 `bars_daily.c` |
+
+**가상 신호 1건** (종목 A, 2024-03-05): 종가 10,000원, ATR(14) 300원(`atr14_pct` = 3.0 → 3.0 x 10,000 ÷ 100 = 300) 이므로 1R = 300원, 손절 9,700원.
+
+| R:R | 익절가 | 익절 시 수익률 | 비용 포함(왕복 0.25%p 차감) |
+| --- | --- | --- | --- |
+| 1:1 | 10,300원 | +3.0% | +2.75% |
+| 1:2 | 10,600원 | +6.0% | +5.75% |
+| 1:3 | 10,900원 | +9.0% | +8.75% |
+| 손절(공통) | 9,700원 | -3.0% | -3.25% |
+
+> 예시 숫자는 설명용 가상 값이며 실제 성과 · 투자 권유가 아닙니다. 종목 A 는 실제 종목이 아닙니다.
 
 ## 백테스트 결과표 읽는 법
 
