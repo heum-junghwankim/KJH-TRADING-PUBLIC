@@ -1,7 +1,10 @@
 """ETF(069500 · 229200) TradingView 거래량 기준표(research/db/ref/etf_tv_volume.csv) 로드 · 검증 · 적용.
 (변경 2026-12-02: 'DB 를 TradingView 지표와 싱크' — TV 거래량을 원천으로 쓰는 예외. KRX OpenAPI ETF 승인 후 krx 값으로 교체 예정.)
 열: ticker, tf(D/W), date(일봉 = 그 거래일, 주봉 = DB 주 라벨 = 그 주 마지막 세션), volume, source('tradingview'), captured.
-파일이 없거나 형식이 틀리면 SourceError(조용히 건너뛰지 않음). 개별주 경로는 이 모듈을 쓰지 않는다."""
+load_ref: 파일이 없거나 형식이 틀리면 SourceError(조용히 건너뛰지 않음). 개별주 경로는 이 모듈을 쓰지 않는다.
+[개정 2026-12-09: 기준표 미동봉 대체] 적재 경로(fetch_etf · build)는 load_ref_optional 을 쓴다 — 파일이 있으면 load_ref 와 같고(형식 오류는 여전히 SourceError),
+파일이 없을 때만 None + 경고 1줄(프로세스당 1회)을 내고 기준표 덮어쓰기를 건너뛴다. 그때 거래량은 fetch_etf 의 Daum(DAUM_FROM 이후) · Yahoo 값 그대로이며
+vol_source 열에 daum / yahoo 로 남는다(tv_ref 없음). TradingView 거래량과 다를 수 있다."""
 import os
 import sys
 
@@ -40,6 +43,22 @@ def load_ref(path=None):
     return df
 
 
+_WARNED_MISSING = False
+
+
+def load_ref_optional(path=None):
+    """기준표가 있으면 load_ref(path) 결과(형식 오류는 SourceError), 파일이 없으면 None(경고 1줄, 프로세스당 1회). 적재 경로 전용."""
+    global _WARNED_MISSING
+    path = C.ETF_TV_REF if path is None else path
+    if os.path.exists(path):
+        return load_ref(path)
+    if not _WARNED_MISSING:
+        _WARNED_MISSING = True
+        print(f'[경고] ETF TV 거래량 기준표 없음({os.path.basename(path)}) — ETF 거래량은 Daum(DAUM_FROM 이후) · Yahoo 값으로 대체(vol_source = daum / yahoo, TradingView 와 다를 수 있음)',
+              file=sys.stderr, flush=True)
+    return None
+
+
 def daily(ref, code):
     """ticker 의 일봉 기준 거래량 Series(index = 날짜)."""
     g = ref[(ref['ticker'] == code) & (ref['tf'] == 'D')]
@@ -63,8 +82,11 @@ def apply_daily(d, vs, ref_v):
 
 def apply_weekly(wk, code, ref=None):
     """주봉 집계 직후 호출(ETF 경로 전용): wk(index = 주 마지막 세션, v)에서 기준표 주봉 행이 가리키는 주의 v 를 덮어쓴 사본. 같은 주(월~일) 로 매칭.
-    매칭되는 주가 없는 기준 행이 있으면 SourceError."""
-    ref = load_ref() if ref is None else ref
+    매칭되는 주가 없는 기준 행이 있으면 SourceError. ref 를 주지 않았고 기준표 파일이 없으면 wk 를 그대로 반환(집계 거래량 유지, load_ref_optional 경고)."""
+    # (구) ref = load_ref() if ref is None else ref
+    ref = load_ref_optional() if ref is None else ref
+    if ref is None:
+        return wk
     g = ref[(ref['ticker'] == code) & (ref['tf'] == 'W')]
     if not len(g) or not len(wk):
         return wk

@@ -14,10 +14,10 @@
 2. **테스트** — 키 · 데이터 없이 통과해야 합니다. 실패하면 원인을 사용자에게 보고하고 멈춥니다(마음대로 테스트를 고치거나 끄지 않습니다).
 
    ```bash
-   .venv/bin/python -m pytest research/db/tests -q     # 206 passed, 3 skipped 안팎
+   .venv/bin/python -m pytest research/db/tests -q     # 213 passed, 1 skipped 안팎
    ```
 
-   skip 3개는 ETF 거래량 기준표 파일이 없어서이며 정상입니다(README '한계' 절).
+   skip 1개는 실제 ETF 거래량 기준표 파일이 없어서이며 정상입니다(README '한계' 절). 기준표가 없으면 ETF 거래량은 Daum · Yahoo 값으로 대체됩니다.
 
 3. **키 확인 요청** — KRX OpenAPI 인증키가 설정돼 있는지 **사용자에게 물어봅니다**. 키 값을 직접 묻거나 받아 적지 말고, "환경변수 `KRX_OPENAPI_KEY` 를 export 했는지 / `.secret/krx_openapi_key` 가 있는지"만 확인합니다. 키가 없으면 [`docs/KRX_DB_LOAD_GUIDE.md`](docs/KRX_DB_LOAD_GUIDE.md) 1~2절(가입 · 서비스 신청 · 저장)을 안내하고 사용자가 준비할 때까지 적재를 시작하지 않습니다.
 

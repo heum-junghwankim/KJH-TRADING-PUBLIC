@@ -68,7 +68,7 @@ def process_etf(code):
     d = d[['o', 'h', 'l', 'c', 'v', 'source']].copy(); d['trdval'] = np.nan; d['c_raw'] = d['c']
     mt = np.array([1 if p < 2000 else 5 for p in d['c']], float)
     wk = PR.weekly(d)
-    wk = ER.apply_weekly(wk, code)   # ETF 전용: 2020-10 이전 주 거래량을 TV 주봉 값으로(변경 2026-12-02). 개별주 경로(process_ticker)는 불변
+    wk = ER.apply_weekly(wk, code)   # ETF 전용: 2020-10 이전 주 거래량을 TV 주봉 값으로(변경 2026-12-02). 개별주 경로(process_ticker)는 불변. 기준표 파일이 없으면 집계 거래량 유지(변경 2026-12-09)
     wmt = np.array([1.0] * len(wk)) * mt[wk['last'].to_numpy()]
     return {k: v.assign(ticker=code) for k, v in ind_frames(d, wk, float(mt[-1]), float(wmt[-1]) if len(wk) else 1.0).items()}
 

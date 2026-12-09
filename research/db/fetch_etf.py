@@ -11,7 +11,9 @@ OHLC 는 Yahoo 원값 그대로. 거래량 원천은 vol_source 열(daum / yahoo
 (구) v = Yahoo 원값(결측일 NAVER 비율 채움) — 위 사유로 DAUM_FROM 이후 폐지.
 [개정 2026-12-02, 변경: 완전 해결 — TV 기준표 덮어쓰기] Yahoo 과거 거래량 결함(2020-10 이후 일부 일자 -10 ~ -80%, 2020-10 이전 주 대부분 과소)이 확인돼
 research/db/ref/etf_tv_volume.csv(TradingView 거래량 채록, etf_ref.py)의 일봉 행을 최우선(vol_source = tv_ref)으로 쓴다. 주봉 행은 build.py ETF 경로(etf_ref.apply_weekly).
-TV 값을 원천으로 쓰는 예외 — KRX OpenAPI ETF 승인 후 krx 값으로 교체 예정. (구) '소폭 차이로 추정' 문구는 README 에서 정정."""
+TV 값을 원천으로 쓰는 예외 — KRX OpenAPI ETF 승인 후 krx 값으로 교체 예정. (구) '소폭 차이로 추정' 문구는 README 에서 정정.
+[개정 2026-12-09: 기준표 미동봉 대체] 기준표 파일이 없으면(공개 배포본 기본) 덮어쓰기를 건너뛰고 Daum(DAUM_FROM 이후) · Yahoo 거래량을 그대로 쓴다
+(vol_source = daum / yahoo, 경고 1줄). 파일이 있으면 위 동작 그대로이고 형식 오류는 여전히 SourceError. OHLC 는 어느 경우든 같다."""
 import os
 import sys
 import time
@@ -135,8 +137,12 @@ def fetch(start=C.RAW_START, end=C.RAW_END):
             d, vs = apply_volume(d, daum_volume(code))
         else:
             vs = pd.Series('yahoo', index=d.index)
-        if 'tv_ref' in VOL_PRIORITY:               # TV 기준표 일봉 행이 최우선(없거나 형식 오류면 SourceError)
-            d, vs = ER.apply_daily(d, vs, ER.daily(ER.load_ref(), code))
+        # (구) if 'tv_ref' in VOL_PRIORITY:               # TV 기준표 일봉 행이 최우선(없거나 형식 오류면 SourceError)
+        # (구)     d, vs = ER.apply_daily(d, vs, ER.daily(ER.load_ref(), code))
+        if 'tv_ref' in VOL_PRIORITY:               # TV 기준표 일봉 행이 최우선(형식 오류면 SourceError). 파일이 없으면 덮어쓰기 생략(Daum · Yahoo 유지, 경고 1줄)
+            tv = ER.load_ref_optional()
+            if tv is not None:
+                d, vs = ER.apply_daily(d, vs, ER.daily(tv, code))
         d['vol_source'] = vs
         d = d.reset_index()
         d['ticker'] = code; d['fb'] = miss.reindex(d['date'].values).astype(int).to_numpy()

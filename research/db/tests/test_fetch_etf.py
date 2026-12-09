@@ -2,10 +2,6 @@ import numpy as np
 import pandas as pd
 
 import fetch_etf as F
-import os as _os
-import pytest as _pytest
-# TODO(다음 단계): ETF 기준표(etf_tv_volume.csv)가 없을 때 Daum 거래량으로 대체하는 로직 구현 후 이 skip 제거.
-NO_TV_REF = _pytest.mark.skipif(not _os.path.exists(__import__('config').ETF_TV_REF), reason='ETF TV 기준표 미동봉(공개 리포 제외)')
 
 
 def test_scaled_fill_uses_prior_common_ratio():
@@ -46,13 +42,13 @@ def test_fill_ratio_cap_raises_and_writes_nothing(tmp_path, monkeypatch):
     assert list(tmp_path.iterdir()) == []                  # 어느 종목도 기록되지 않음
 
 
-@NO_TV_REF
 def test_fetch_writes_both_when_ok(tmp_path, monkeypatch):
     import config as C
     import sources as S
     idx = pd.bdate_range('2024-01-01', periods=40)
     nv = pd.DataFrame({k: 100.0 for k in 'ohlcv'}, index=idx)
     monkeypatch.setattr(C, 'ETF_RAW', str(tmp_path))
+    monkeypatch.setattr(C, 'ETF_TV_REF', str(tmp_path.parent / 'absent_tv_ref.csv'))   # 기준표 없음(대체 경로) — 실제 파일 유무와 무관하게 고정
     monkeypatch.setattr(C, 'INDEX_ETFS', {'111111': ('A', '코스피'), '222222': ('B', '코스피')})
     monkeypatch.setattr(S, 'naver', lambda code, n: nv)
     monkeypatch.setattr(S, 'yahoo', lambda code, mk, start: (nv * 1.0, None))
@@ -116,13 +112,13 @@ def test_daum_volume_403_with_valid_body_raises_without_retry(monkeypatch):
     assert n['c'] == 1
 
 
-@NO_TV_REF
 def test_fetch_uses_daum_volume_and_records_source(tmp_path, monkeypatch):
     import config as C
     import sources as S
     idx = pd.bdate_range('2025-04-07', periods=40)
     nv = pd.DataFrame({k: 100.0 for k in 'ohlcv'}, index=idx)
     monkeypatch.setattr(C, 'ETF_RAW', str(tmp_path))
+    monkeypatch.setattr(C, 'ETF_TV_REF', str(tmp_path.parent / 'absent_tv_ref.csv'))   # 기준표 없음(대체 경로) — 실제 파일 유무와 무관하게 고정
     monkeypatch.setattr(C, 'INDEX_ETFS', {'111111': ('A', '코스피')})
     monkeypatch.setattr(S, 'naver', lambda code, n: nv)
     monkeypatch.setattr(S, 'yahoo', lambda code, mk, start: (nv * 1.0, None))
