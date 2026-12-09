@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 220" width="1020" height="220" font-family="-apple-system, 'Segoe UI', 'Noto Sans KR', sans-serif" role="img" aria-label="데이터 흐름: 원천 시세에서 결과표까지">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7280"/></marker></defs>
+<rect width="1020" height="220" fill="#ffffff"/>
+<text x="510" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1f3a5f">데이터는 이렇게 흐릅니다</text>
+<g font-size="14" text-anchor="middle">
+<rect x="10" y="60" width="140" height="80" rx="10" fill="#eef2f7" stroke="#1f3a5f"/>
+<text x="80" y="95" font-weight="700" fill="#1f3a5f">원천 시세</text><text x="80" y="118" fill="#374151">KRX · 지수 ETF</text>
+<rect x="178" y="60" width="140" height="80" rx="10" fill="#eef2f7" stroke="#1f3a5f"/>
+<text x="248" y="95" font-weight="700" fill="#1f3a5f">수집</text><text x="248" y="118" fill="#374151">fetch_krx · fetch_etf</text>
+<rect x="346" y="60" width="140" height="80" rx="10" fill="#e6f4f1" stroke="#2a7f7f"/>
+<text x="416" y="95" font-weight="700" fill="#1d5f5f">지표 계산</text><text x="416" y="118" fill="#374151">build.py (지표 6종)</text>
+<rect x="514" y="60" width="140" height="80" rx="10" fill="#e6f4f1" stroke="#2a7f7f"/>
+<text x="584" y="95" font-weight="700" fill="#1d5f5f">DuckDB</text><text x="584" y="118" fill="#374151">ind_daily · ind_weekly</text>
+<rect x="682" y="60" width="140" height="80" rx="10" fill="#fdf3e3" stroke="#b45f06"/>
+<text x="752" y="95" font-weight="700" fill="#8a4604">AI 백테스트</text><text x="752" y="118" fill="#374151">SQL 로 질의</text>
+<rect x="850" y="60" width="160" height="80" rx="10" fill="#fdf3e3" stroke="#b45f06"/>
+<text x="930" y="95" font-weight="700" fill="#8a4604">결과표</text><text x="930" y="118" fill="#374151">연도 · 국면 x R:R</text>
+</g>
+<g stroke="#6b7280" stroke-width="2" marker-end="url(#a)"><line x1="152" y1="100" x2="174" y2="100"/><line x1="320" y1="100" x2="342" y2="100"/><line x1="488" y1="100" x2="510" y2="100"/><line x1="656" y1="100" x2="678" y2="100"/><line x1="824" y1="100" x2="846" y2="100"/></g>
+<text x="510" y="185" text-anchor="middle" font-size="13" fill="#6b7280">차트의 지표 값을 Python 으로 똑같이 재현해 표에 쌓고, 그 표로 백테스트합니다</text>
+</svg>

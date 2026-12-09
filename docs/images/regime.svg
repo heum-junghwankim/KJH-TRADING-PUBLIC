@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" width="1000" height="250" font-family="-apple-system, 'Segoe UI', 'Noto Sans KR', sans-serif" role="img" aria-label="시장 국면 4가지">
+<rect width="1000" height="250" fill="#ffffff"/>
+<text x="500" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1f3a5f">시장 국면 = 그날 시장 전체의 날씨</text>
+<g font-size="14" text-anchor="middle">
+<rect x="20" y="55" width="225" height="115" rx="12" fill="#e6f4f1" stroke="#2a7f7f"/>
+<text x="132" y="88" font-size="17" font-weight="700" fill="#1d5f5f">상승</text><text x="132" y="115" fill="#374151">장기추세 z ≥ +0.25</text><text x="132" y="138" fill="#374151">(trend_l_dir = 1)</text>
+<rect x="265" y="55" width="225" height="115" rx="12" fill="#eef2f7" stroke="#6b7280"/>
+<text x="377" y="88" font-size="17" font-weight="700" fill="#374151">횡보</text><text x="377" y="115" fill="#374151">−0.25 와 +0.25 사이</text><text x="377" y="138" fill="#374151">(trend_l_dir = 0)</text>
+<rect x="510" y="55" width="225" height="115" rx="12" fill="#fdf3e3" stroke="#b45f06"/>
+<text x="622" y="88" font-size="17" font-weight="700" fill="#8a4604">하락</text><text x="622" y="115" fill="#374151">장기추세 z ≤ −0.25</text><text x="622" y="138" fill="#374151">(trend_l_dir = −1)</text>
+<rect x="755" y="55" width="225" height="115" rx="12" fill="#ffffff" stroke="#9ca3af" stroke-dasharray="6 4"/>
+<text x="867" y="88" font-size="17" font-weight="700" fill="#6b7280">미준비</text><text x="867" y="115" fill="#374151">100 봉 미만 · 값 없음</text><text x="867" y="138" fill="#374151">· ETF 행 없음</text>
+</g>
+<text x="500" y="205" text-anchor="middle" font-size="14" fill="#374151">기준: 지수 대용 ETF 의 장기추세(R2, N=100) 를 신호일에 읽습니다</text>
+<text x="500" y="228" text-anchor="middle" font-size="14" fill="#374151">코스피 = 069500 · 코스닥 = 229200</text>
+</svg>

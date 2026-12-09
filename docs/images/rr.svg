@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" font-family="-apple-system, 'Segoe UI', 'Noto Sans KR', sans-serif" role="img" aria-label="R:R 그림: 손절 1R 아래, 익절 1R 2R 3R 위">
+<rect width="900" height="380" fill="#ffffff"/>
+<text x="450" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1f3a5f">R:R = 손절 폭 대비 익절 폭 (1R = 진입일 ATR(14))</text>
+<g font-size="14">
+<rect x="60" y="48" width="400" height="30" fill="#e6f4f1"/><line x1="60" y1="70" x2="460" y2="70" stroke="#2a7f7f" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="70" y="62" fill="#1d5f5f" font-weight="700">익절 3R (1:3)</text>
+<rect x="60" y="113" width="400" height="30" fill="#e6f4f1"/><line x1="60" y1="135" x2="460" y2="135" stroke="#2a7f7f" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="70" y="127" fill="#1d5f5f" font-weight="700">익절 2R (1:2)</text>
+<rect x="60" y="178" width="400" height="30" fill="#e6f4f1"/><line x1="60" y1="200" x2="460" y2="200" stroke="#2a7f7f" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="70" y="192" fill="#1d5f5f" font-weight="700">익절 1R (1:1)</text>
+<line x1="60" y1="250" x2="460" y2="250" stroke="#1f3a5f" stroke-width="3"/>
+<text x="70" y="244" fill="#1f3a5f" font-weight="700">진입가 (신호일 종가)</text>
+<rect x="60" y="278" width="400" height="30" fill="#fdf3e3"/><line x1="60" y1="300" x2="460" y2="300" stroke="#b45f06" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="70" y="292" fill="#8a4604" font-weight="700">손절 1R (아래)</text>
+<line x1="440" y1="250" x2="440" y2="70" stroke="#6b7280" stroke-width="2"/>
+</g>
+<g font-size="14">
+<text x="520" y="75" font-weight="700" fill="#1f3a5f">R:R 별 본전이 되는 승률</text>
+<rect x="520" y="95" width="340" height="38" rx="8" fill="#eef2f7" stroke="#1f3a5f"/><text x="536" y="119" fill="#374151">1:1 은 승률 50%</text>
+<rect x="520" y="145" width="340" height="38" rx="8" fill="#eef2f7" stroke="#1f3a5f"/><text x="536" y="169" fill="#374151">1:2 는 승률 약 33.3%</text>
+<rect x="520" y="195" width="340" height="38" rx="8" fill="#eef2f7" stroke="#1f3a5f"/><text x="536" y="219" fill="#374151">1:3 은 승률 25%</text>
+<text x="520" y="262" fill="#374151">공식: 1 ÷ (1 + R)</text>
+<text x="520" y="284" fill="#6b7280" font-size="12">(비용은 별도: 왕복 0.25%p)</text>
+</g>
+<text x="450" y="355" text-anchor="middle" font-size="12" fill="#6b7280">익절선에 먼저 닿으면 익절, 손절선에 먼저 닿으면 손절</text>
+</svg>
