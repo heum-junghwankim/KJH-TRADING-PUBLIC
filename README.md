@@ -12,6 +12,7 @@ TradingView 지표 6종을 **Python 으로 똑같이 재현**하고, 한국 주�
 - [백테스트 질의 프로세스](#백테스트-질의-프로세스)
 - [실제 질의 예시](#실제-질의-예시)
 - [백테스트 결과표 읽는 법](#백테스트-결과표-읽는-법)
+- [참고 자료](#참고-자료)
 - [문서](#문서)
 - [데이터 · 약관 고지](#데이터--약관-고지)
 - [제3자 코드 고지](#제3자-코드-고지)
@@ -166,6 +167,25 @@ export KRX_OPENAPI_KEY="발급받은_인증키"                 # 값은 화면 
 - **승률만 보지 말고** 평균 R 과 비용포함 평균수익(왕복 0.25%p 차감)을 함께 봅니다.
 - 진입 30건 미만 칸은 '표본 부족'이라 결론을 내리지 않습니다. 조건을 많이 돌려 좋은 것만 고르면 우연에 속습니다.
 - 예시 숫자는 지어낸 값이며, 슬리피지 · 상하한가 · 체결 가능성은 반영하지 않았습니다. 투자 권유가 아닙니다.
+
+## 참고 자료
+
+외부 자료이며 내용은 각 사이트의 책임입니다. 링크 확인일 2026-12-09. 이 저장소의 주장이나 투자 권유가 아닙니다.
+
+**R:R · 기댓값**
+
+- [손익비 기준 매매 전략: 승률보다 중요한 기대값 계산법](https://altiusfin.com/risk-reward/) (altiusfin.com, 한국어 블로그): 기대값 = 승률 × 평균이익 − 패배율 × 평균손실, 비용 미포함 본전 승률 = 1 ÷ (1 + 손익비)이며 2:1 이면 33.3% 라고 설명합니다. 연결: [R:R 이란](#rr-이란)
+- [Tharp Think Trading Concepts](https://vantharpinstitute.com/tharp-think-trading-concepts/) (Van Tharp Institute, 영어 교육 자료): R 은 초기 위험 단위이고, 손익을 R 배수로 나타내며, 기대값은 거래당 평균 R 이라고 설명합니다. 연결: [R:R 이란](#rr-이란) · [결과표 읽기](#결과표-읽기-시장-국면별-예시)(평균 R)
+- [The Marble Game: How Van Tharp Teaches Position Sizing and Expectancy](https://quantstrategy.io/blog/the-marble-game-how-van-tharp-teaches-position-sizing-and/) (QuantStrategy.io, 영어 블로그): 기대값은 드로다운이나 파산 여부를 알려주지 않으며, 포지션 사이징으로 파산을 막는다고 설명합니다. 연결: [결과표 읽기](#결과표-읽기-시장-국면별-예시)
+
+**ATR · 사이징**
+
+- [Position Sizing with Volatility: ATR Formula and Practical Rules](https://volatilitybox.com/research/position-sizing-with-volatility/) (Volatility Box, 영어 리서치 글): 수량 = (계좌 × 위험%) ÷ (ATR × 배수)이고, ATR 이 커지면 수량을 줄여 금액 위험을 고정한다고 설명합니다. 연결: [R:R 이란](#rr-이란)(ATR 1R)
+
+**시장 국면 · 비용**
+
+- [Indicators and the 200-day average](https://www.northstarcapital.ch/knowledge/indicators-and-the-200-day-average) (Northstar Capital, 영어 리서치): 미국 1927~2026 일봉에서 200일선 위 보유 전략의 우위는 1990년 이전에 집중되어 있고, 1일 체결 지연과 편도 10bp 비용을 두면 우위가 사라진다고 보고합니다. 연결: [시장 국면이란](#시장-국면이란) · [결과표 읽기](#결과표-읽기-시장-국면별-예시)(비용 포함)
+- [Testing an AI-Assisted Research Workflow for Multi-Asset Pullback Strategy Discovery](https://quantpedia.com/testing-an-ai-assisted-research-workflow-for-multi-asset-pullback-strategy-discovery/) (Quantpedia, 영어): ETF 6종(2006~2025 일봉)에서 200일 이동평균 위 종가일에만 진입하는 추세 필터 눌림목 전략을 실험한 글입니다. 연결: [시장 국면이란](#시장-국면이란)
 
 ## 문서
 
