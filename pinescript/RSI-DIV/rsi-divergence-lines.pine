@@ -1,0 +1,259 @@
+//@version=6
+indicator(title="RSI Divergence Lines + OB/OS Fill", shorttitle="RSI Div Lines", format=format.price, max_lines_count=500)
+
+len = input.int(title="RSI Period", minval=1, defval=14)
+src = input.source(title="RSI Source", defval=hlc3)
+lbR = input.int(title="Pivot Lookback Right", defval=1)
+lbL = input.int(title="Pivot Lookback Left", defval=5)
+rangeUpper = input.int(title="Max of Lookback Range", defval=60)
+rangeLower = input.int(title="Min of Lookback Range", defval=5)
+
+showBull = input.bool(title="Show Bull", defval=true)
+showBear = input.bool(title="Show Bear", defval=true)
+
+rsiColor = input.color(title="RSI Color", defval=#4FB8D0)
+// 기본값(변경 2026-11-30: RSI-DIV 골드/데드 표): RSI #4FB8D0 · Signal WMA 14 #D63864 · Bull/Bear #FFFFFF · OB/OS Fill #B2B5BE.
+// (구 기본값: RSI #2962FF · Signal SMA #FF9800 · Bull color.green · Bear color.red · OB Fill red · OS Fill #00ff00)
+// 시그널선(변경 2026-11-30: RSI-DIV 시그널선 추가). RSI(osc)의 이동평균. 다이버전스 판정과 무관한 표시용.
+showSignal = input.bool(title="Show Signal", defval=true)
+signalType = input.string(title="Signal Type", defval="WMA", options=["SMA", "EMA", "WMA", "RMA"])
+signalLen = input.int(title="Signal Length", minval=1, defval=14)
+signalColor = input.color(title="Signal Color", defval=#D63864)
+bullColor = input.color(title="Bull Color", defval=#FFFFFF)
+bearColor = input.color(title="Bear Color", defval=#FFFFFF)
+
+obValue = input.float(title="Overbought", defval=70.0)
+osValue = input.float(title="Oversold", defval=30.0)
+// A안(변경 2026-11-22): 첫 피벗(prev)의 RSI가 과매도(bull) · 과매수(bear) 영역일 때만 다이버전스 성립. false면 원래 동작.
+requireObOs = input.bool(title="Require OB/OS at 1st Pivot", defval=true)
+
+obFillColor = input.color(title="OB Fill", defval=#B2B5BE)
+osFillColor = input.color(title="OS Fill", defval=#B2B5BE)
+
+// 골드/데드 표(변경 2026-11-30: RSI-DIV 골드/데드 표). 표시 전용 — 매매 신호 아님. 위치 · 글자 크기 옵션은 TRIPLE-STOCH Order Table과 같은 방식.
+showGdTable = input.bool(title="Show Table", defval=true, group="Gold/Dead Table", tooltip="2행 표: 골드 = RSI가 시그널 위(골드 상태)일 때 마지막 봉 종가가 몇 % 내리면 RSI가 시그널에 닿는지(-x.x%), 데드 = RSI가 시그널 아래(데드 상태)일 때 몇 % 오르면 닿는지(+x.x%). 반대 상태면 '-'. 닿는 %가 +99.9% 이상이거나 범위(상승 +100%, 하락 -99.9%) 안에 해가 없으면 '+99.9% 이상' · '-99.9% 이하'(경계 문구; 구: '불가'). RSI Source가 close · hlc3 · hl2 · ohlc4 · hlcc4 · open · high · low 중 하나일 때만 계산(값 대조로 판별, 가상 봉 high = max(high, c) · low = min(low, c) · close = c), 그 외 소스(다른 지표 출력 등)는 '소스 미지원'. 재현 RSI · 시그널이 실제 값과 어긋나면 '재현 불일치'. 진행 봉 기준, 틱마다 변함, 표시 전용 — 매매 신호 아님.")
+gdTablePos = input.string("우측 상단", "Table Position", options=["우측 상단", "우측 하단", "좌측 상단", "좌측 하단", "중앙 상단", "중앙 하단"], group="Gold/Dead Table", active=showGdTable)
+gdTableSize = input.string("작게", "Text Size", options=["아주 작게", "작게", "보통", "크게"], group="Gold/Dead Table", active=showGdTable)
+
+osc = ta.rsi(src, len)
+
+plot(osc, title="RSI", linewidth=1, color=rsiColor)
+
+sigSma = ta.sma(osc, signalLen)
+sigEma = ta.ema(osc, signalLen)
+sigWma = ta.wma(osc, signalLen)
+sigRma = ta.rma(osc, signalLen)
+signal = signalType == "EMA" ? sigEma : signalType == "WMA" ? sigWma : signalType == "RMA" ? sigRma : sigSma
+plot(signal, title="Signal", linewidth=1, color=signalColor, display=showSignal ? display.all : display.none)
+
+hline(50)
+hline(obValue)
+hline(osValue)
+
+obTop = plot(osc >= obValue ? osc : na, display=display.none)
+obBase = plot(osc >= obValue ? obValue : na, display=display.none)
+fill(obTop, obBase, color=obFillColor)
+
+osTop = plot(osc <= osValue ? osc : na, display=display.none)
+osBase = plot(osc <= osValue ? osValue : na, display=display.none)
+fill(osTop, osBase, color=osFillColor)
+
+pl = ta.pivotlow(osc, lbL, lbR)
+ph = ta.pivothigh(osc, lbL, lbR)
+
+plFound = not na(pl)
+phFound = not na(ph)
+
+// 봉 마감 확정: 히스토리 봉은 항상 true(원본과 동일), 실시간 진행 봉은 마지막 틱(마감)에서만 true.
+// 진행 중 틱에서는 선 그리기 · prev 피벗 갱신 · 신호를 아예 계산하지 않아 선 깜빡임과 알림 조기 발동이 없다.
+// (var 대입과 drawing은 Pine이 미확정 틱마다 롤백하므로 원본에도 prev 상태 오염은 없었다.)
+confirmed = barstate.isconfirmed
+
+var float prevBullOsc = na
+var float prevBullPrice = na
+var int prevBullBar = na
+
+var float prevBearOsc = na
+var float prevBearPrice = na
+var int prevBearBar = na
+
+bullCond = false
+
+if plFound and confirmed
+    currOsc = osc[lbR]
+    currPrice = low[lbR]
+    currBar = bar_index - lbR
+
+    if not na(prevBullBar)
+        barsBetween = currBar - prevBullBar
+        inRange = rangeLower <= barsBetween and barsBetween <= rangeUpper
+        bullCond := inRange and currOsc > prevBullOsc and currPrice < prevBullPrice and (not requireObOs or prevBullOsc <= osValue)
+        if bullCond and showBull
+            line.new(prevBullBar, prevBullOsc, currBar, currOsc, xloc=xloc.bar_index, extend=extend.none, color=bullColor, width=1)
+
+    prevBullOsc := currOsc
+    prevBullPrice := currPrice
+    prevBullBar := currBar
+
+bearCond = false
+
+if phFound and confirmed
+    currOsc = osc[lbR]
+    currPrice = high[lbR]
+    currBar = bar_index - lbR
+
+    if not na(prevBearBar)
+        barsBetween = currBar - prevBearBar
+        inRange = rangeLower <= barsBetween and barsBetween <= rangeUpper
+        bearCond := inRange and currOsc < prevBearOsc and currPrice > prevBearPrice and (not requireObOs or prevBearOsc >= obValue)
+        if bearCond and showBear
+            line.new(prevBearBar, prevBearOsc, currBar, currOsc, xloc=xloc.bar_index, extend=extend.none, color=bearColor, width=1)
+
+    prevBearOsc := currOsc
+    prevBearPrice := currPrice
+    prevBearBar := currBar
+
+alertcondition(bullCond, title="Bullish", message="Bullish Divergence")
+alertcondition(bearCond, title="Bearish", message="Bearish Divergence")
+
+// =========================
+// 골드/데드 표 (변경 2026-11-30: RSI-DIV 골드/데드 표) — 표시 전용, 매매 신호 아님
+// =========================
+// 질문: 마지막 봉(실시간이면 진행 봉)의 종가가 c로 끝난다면, RSI(c) − Signal(c) = 0이 되는 c는 어디인가.
+// 가상 봉: open 불변, high' = max(high, c), low' = min(low, c), close = c. 소스 src는 아래 판별 모드로 재구성한다.
+//
+// [RSI 재현] ta.rsi = 100 − 100 / (1 + RMA(u) / RMA(d)), u = max(src − src[1], 0), d = max(src[1] − src, 0).
+//   직전 봉 RMA 상태(rsiUp[1] · rsiDn[1])를 그대로 두고 현재 봉만 RMA 재귀(x/len + prev·(len−1)/len)로 갱신한다.
+// [Signal 재현] 네 MA 모두 현재 osc에 대해 선형: Signal(c) = A + b · osc(c).
+//   SMA: A = (Σ osc[1..n−1]) / n, b = 1/n          EMA: A = (1 − α)·EMA[1], b = α = 2/(n+1)
+//   WMA: A = (W·WMA[1] − Σ osc[1..n]) / W, b = n/W (W = n(n+1)/2)    RMA: A = (1 − 1/n)·RMA[1], b = 1/n
+//   A는 직전 봉 값만으로 독립 계산한다(현재 signal에서 역산하지 않음) → 아래 자기 검증이 A · b를 실제로 검사한다.
+// [단조성] 판별된 소스는 모두 c에 대해 비감소 → u 비감소 · d 비증가 → RSI(c) 비감소.
+//   D(c) = RSI(c) − Signal(c) = (1 − b)·RSI(c) − A, 0 < b ≤ 1 이므로 D도 비감소 → 해는 하나(구간)이고 이분법이 유효하다.
+//   b = 1(길이 1)이면 D가 상수 → 경계 문구. 소스가 open이면 RSI가 c와 무관 → 경계 문구. (구: 둘 다 '불가')
+// [자기 검증] 매 마지막 봉에서 c = 실제 close를 넣은 재현 RSI · Signal을 ta.rsi(osc) · signal과 비교(허용 1e-4 RSI pt).
+//   어긋나면 숫자 대신 '재현 불일치'를 표시한다(틀린 % 표시 방지). RMA 시드 차이는 수백 봉 뒤 1e-8 수준으로 소멸.
+// [탐색 범위] 이분법 40회. RSI>시그널(하락 방향) → c ∈ [0.001·close, close], RSI<시그널(상승 방향) → c ∈ [close, 2·close]. 범위 안 해 없음 · |%| ≥ 99.9 = 경계 문구('+99.9% 이상' · '-99.9% 이하'). 하락 범위 [0.001·close, close] = -99.9%, 상승 [close, 2·close] = +100% (2026-12-04 변경). 40회면 폭 ≤ close 에서도 2^-40 ≈ 1e-12 라 소수 1자리 % 정밀도 충분. (구: 골드 상태 → c ∈ [0.5·close, close], 범위 안 해 없음 = '불가'.)
+
+// 소스 판별: 전체 이력에서 src가 매 봉 같은 후보만 남긴다. 우선순위 close > hlc3 > hl2 > ohlc4 > hlcc4 > open > high > low.
+//  input.source는 어느 값을 골랐는지 직접 알 수 없어서 값 대조로 판별한다. 후보 밖 소스(다른 지표 출력 등)는 '소스 미지원'.
+f_srcEq(float a, float b) =>
+    math.abs(a - b) <= 1e-9 * math.max(math.abs(b), 1.0)
+
+var bool mClose = true
+var bool mHlc3 = true
+var bool mHl2 = true
+var bool mOhlc4 = true
+var bool mHlcc4 = true
+var bool mOpen = true
+var bool mHigh = true
+var bool mLow = true
+if not na(src)
+    mClose := mClose and f_srcEq(src, close)
+    mHlc3 := mHlc3 and f_srcEq(src, hlc3)
+    mHl2 := mHl2 and f_srcEq(src, hl2)
+    mOhlc4 := mOhlc4 and f_srcEq(src, ohlc4)
+    mHlcc4 := mHlcc4 and f_srcEq(src, hlcc4)
+    mOpen := mOpen and f_srcEq(src, open)
+    mHigh := mHigh and f_srcEq(src, high)
+    mLow := mLow and f_srcEq(src, low)
+// 0 = 미지원, 1 close, 2 hlc3, 3 hl2, 4 ohlc4, 5 hlcc4, 6 open, 7 high, 8 low
+srcMode = mClose ? 1 : mHlc3 ? 2 : mHl2 ? 3 : mOhlc4 ? 4 : mHlcc4 ? 5 : mOpen ? 6 : mHigh ? 7 : mLow ? 8 : 0
+
+// 가상 종가 c에서의 소스 값
+f_srcAt(float c, int mode) =>
+    float h2 = math.max(high, c)
+    float l2 = math.min(low, c)
+    mode == 1 ? c : mode == 2 ? (h2 + l2 + c) / 3 : mode == 3 ? (h2 + l2) / 2 : mode == 4 ? (open + h2 + l2 + c) / 4 : mode == 5 ? (h2 + l2 + c + c) / 4 : mode == 6 ? open : mode == 7 ? h2 : mode == 8 ? l2 : na
+
+// RSI 상태(전 봉에서 계산 — 직전 값 참조용). ta.rsi와 같은 정의.
+rsiChg = src - src[1]
+rsiUp = ta.rma(math.max(rsiChg, 0), len)
+rsiDn = ta.rma(math.max(-rsiChg, 0), len)
+
+// 가상 소스 s에서의 RSI (직전 RMA 상태 pU · pD, 직전 소스 pS)
+f_rsiAt(float s, float pS, float pU, float pD) =>
+    float uu = math.max(s - pS, 0)
+    float dd = math.max(pS - s, 0)
+    float au = uu / len + pU * (len - 1) / len
+    float ad = dd / len + pD * (len - 1) / len
+    ad == 0 ? 100.0 : au == 0 ? 0.0 : 100.0 - 100.0 / (1.0 + au / ad)
+
+// Signal 선형 계수(전 봉에서 계산 — 직전 값만 사용)
+float wSum = signalLen * (signalLen + 1) / 2.0
+oscSumN = math.sum(osc, signalLen)
+sigA = signalType == "EMA" ? (1.0 - 2.0 / (signalLen + 1)) * sigEma[1] : signalType == "WMA" ? (wSum * sigWma[1] - oscSumN[1]) / wSum : signalType == "RMA" ? (1.0 - 1.0 / signalLen) * sigRma[1] : (oscSumN[1] - osc[signalLen]) / signalLen
+sigB = signalType == "EMA" ? 2.0 / (signalLen + 1) : signalType == "WMA" ? signalLen / wSum : signalType == "RMA" ? 1.0 / signalLen : 1.0 / signalLen
+
+f_gdPct(float v) =>
+    n = math.round(v * 10)
+    math.abs(v) >= 99.9 ? (v > 0 ? "+99.9% 이상" : "-99.9% 이하") : n == 0 ? "0.0%" : (n > 0 ? "+" : "") + str.tostring(n / 10.0, "#,##0.0") + "%"
+
+gdPos = gdTablePos == "우측 상단" ? position.top_right : gdTablePos == "좌측 상단" ? position.top_left : gdTablePos == "좌측 하단" ? position.bottom_left : gdTablePos == "중앙 상단" ? position.top_center : gdTablePos == "중앙 하단" ? position.bottom_center : position.bottom_right
+gdTxt = gdTableSize == "아주 작게" ? size.tiny : gdTableSize == "보통" ? size.normal : gdTableSize == "크게" ? size.large : size.small
+var table gdTable = table.new(gdPos, 2, 2, border_width=1, border_color=#555555)
+
+if showGdTable and barstate.islast
+    string goldTxt = "-"
+    string deadTxt = "-"
+    float pS = src[1]
+    float pU = rsiUp[1]
+    float pD = rsiDn[1]
+    bool ready = not na(osc) and not na(signal) and not na(pS) and not na(pU) and not na(pD) and not na(sigA) and close > 0
+    if ready
+        if srcMode == 0
+            goldTxt := osc < signal ? "소스 미지원" : "-"
+            deadTxt := osc > signal ? "소스 미지원" : "-"
+        else
+            // 자기 검증: c = close 재현값 vs 실제 ta.rsi · signal
+            float rsiRec = f_rsiAt(f_srcAt(close, srcMode), pS, pU, pD)
+            float sigRec = sigA + sigB * rsiRec
+            bool recOk = math.abs(rsiRec - osc) <= 1e-4 and math.abs(sigRec - signal) <= 1e-4
+            if not recOk
+                goldTxt := osc < signal ? "재현 불일치" : "-"
+                deadTxt := osc > signal ? "재현 불일치" : "-"
+            else if osc != signal
+                bool goUp = osc < signal          // 데드 상태 → 상승으로 닿는 가격(데드 행에 표시) (구: 골드 행)
+                float lo = goUp ? close : close * 0.001   // (구: 하락 close * 0.5)
+                float hi = goUp ? close * 2.0 : close
+                float dLo = (1.0 - sigB) * f_rsiAt(f_srcAt(lo, srcMode), pS, pU, pD) - sigA
+                float dHi = (1.0 - sigB) * f_rsiAt(f_srcAt(hi, srcMode), pS, pU, pD) - sigA
+                string res = f_gdPct(goUp ? 100.0 : -100.0)   // 해 없음 = 경계 문구 (구: "불가")
+                if sigB < 1.0 and dLo <= 0 and dHi >= 0
+                    for i = 1 to 40
+                        float mid = (lo + hi) / 2
+                        float dMid = (1.0 - sigB) * f_rsiAt(f_srcAt(mid, srcMode), pS, pU, pD) - sigA
+                        if dMid >= 0
+                            hi := mid
+                        else
+                            lo := mid
+                    res := f_gdPct(((lo + hi) / 2 - close) / close * 100)
+                if goUp
+                    goldTxt := res
+                else
+                    deadTxt := res
+
+    color GRN       = #2E7D32   // 녹 라벨
+    color GRN_V     = #388E3C   // 녹 값
+    color GRN_OFF   = #1B3A1E   // 녹 라벨(비활성)
+    color GRN_OFF_V = #142B17   // 녹 값(비활성)
+    color RED       = #C62828   // 적 라벨
+    color RED_V     = #D32F2F   // 적 값
+    color RED_OFF   = #3E1A1A   // 적 라벨(비활성)
+    color RED_OFF_V = #2E1414   // 적 값(비활성)
+    color TXT_OFF   = #9E9E9E   // 비활성 글자(회색)
+    color TXT_NA    = #BDBDBD   // 활성 행의 '재현 불일치' · '소스 미지원' 글자
+    string gTip = "골드: RSI가 시그널 위(골드 상태)일 때, 마지막 봉 종가가 이 %만큼 내리면 RSI가 시그널에 닿습니다(가상 봉 high = max(high, c) · low = min(low, c) · close = c로 소스 재구성). 데드 상태면 '-'. '-99.9% 이하' = 종가 -99.9% 안에서 닿지 않거나 닿는 %가 -99.9% 이하(경계 문구, 구: '불가' = 종가 절반 안에서 닿지 않음). 진행 봉 기준, 틱마다 변함, 표시 전용 — 매매 신호 아님."
+    string dTip = "데드: RSI가 시그널 아래(데드 상태)일 때, 마지막 봉 종가가 이 %만큼 오르면 RSI가 시그널에 닿습니다(가상 봉 high = max(high, c) · low = min(low, c) · close = c로 소스 재구성). 골드 상태면 '-'. '+99.9% 이상' = 종가 +100% 안에서 닿지 않거나 닿는 %가 +99.9% 이상(경계 문구, 구: '불가' = 종가 2배 안에서 닿지 않음). 진행 봉 기준, 틱마다 변함, 표시 전용 — 매매 신호 아님."
+    bool gOff = deadTxt == "-"   // 표시 반전(변경 2026-12-04): 골드 행 = deadTxt(RSI>시그널일 때 활성) (구: goldTxt == "-")
+    bool dOff = goldTxt == "-"   // 데드 행 = goldTxt(RSI<시그널일 때 활성) (구: deadTxt == "-")
+    bool gNum = str.contains(deadTxt, "%")   // (구: goldTxt)
+    bool dNum = str.contains(goldTxt, "%")   // (구: deadTxt)
+    table.cell(gdTable, 0, 0, "골드", text_color=gOff ? TXT_OFF : color.white, bgcolor=gOff ? GRN_OFF : GRN, text_size=gdTxt, tooltip=gTip)
+    table.cell(gdTable, 1, 1, goldTxt, text_color=dOff ? TXT_OFF : dNum ? color.white : TXT_NA, bgcolor=dOff ? RED_OFF_V : RED_V, text_size=gdTxt, text_formatting=text.format_bold)   // 데드 행 값 = goldTxt (구: 골드 행 (1,0) 값)
+    table.cell(gdTable, 0, 1, "데드", text_color=dOff ? TXT_OFF : color.white, bgcolor=dOff ? RED_OFF : RED, text_size=gdTxt, tooltip=dTip)
+    table.cell(gdTable, 1, 0, deadTxt, text_color=gOff ? TXT_OFF : gNum ? color.white : TXT_NA, bgcolor=gOff ? GRN_OFF_V : GRN_V, text_size=gdTxt, text_formatting=text.format_bold)   // 골드 행 값 = deadTxt (구: 데드 행 (1,1) 값)
+
+// (구 gTip) 골드: RSI가 시그널 아래(데드 상태)일 때, 마지막 봉 종가가 이 %만큼 오르면 RSI가 시그널에 닿습니다(…). 이미 골드 상태면 '-'. '불가' = 종가 2배 안에서 닿지 않음.
+// (구 dTip) 데드: RSI가 시그널 위(골드 상태)일 때, 마지막 봉 종가가 이 %만큼 내리면 RSI가 시그널에 닿습니다(…). 이미 데드 상태면 '-'. '불가' = 종가 절반 안에서 닿지 않음.
+// (구 34줄 Show Table tooltip) 골드 = RSI가 시그널 아래(데드 상태)일 때 마지막 봉 종가가 몇 % 오르면 시그널에 닿는지(+x.x%), 데드 = RSI가 시그널 위(골드 상태)일 때 몇 % 내리면 닿는지(-x.x%). 이미 그 상태면 '-'.

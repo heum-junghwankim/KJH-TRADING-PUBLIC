@@ -1,0 +1,22 @@
+# 비밀 — 절대 커밋하지 않는다
+.secret/
+.env
+.env.*
+!.env.example
+*.key
+
+# 데이터 · 산출물
+.data/db/raw/
+.data/db/*.duckdb
+.data/db/*.duckdb.wal
+research/bt_queries/
+# 제3자(TradingView) 채록 데이터 — 공개하지 않음
+research/db/ref/etf_tv_volume.csv
+
+# 파이썬 · 편집기
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.idea/
+.DS_Store

@@ -1,0 +1,113 @@
+//@version=6
+indicator("Volume-Pressure-Tracker", format=format.volume, precision=0)
+
+// =========================
+// Buy / Sell Volume 계산
+// =========================
+// 고가 = 저가 봉은 종가 위치로 방향을 알 수 없으므로 거래량을 50:50으로 나눈다(매도 쪽 쏠림 방지).
+buyVolume  = high == low ? volume * 0.5 : volume * (close - low) / (high - low)
+sellVolume = high == low ? volume * 0.5 : volume * (high - close) / (high - low)
+
+// =========================
+// 색상 설정
+// =========================
+normalBuyColor     = input.color(color.white, "정상 Buy 색상", group="Volume Colors")
+normalSellColor    = input.color(color.gray, "정상 Sell 색상", group="Volume Colors")
+abnormalBuyColor   = input.color(color.lime, "비정상 Buy 색상", group="Volume Colors")
+abnormalSellColor  = input.color(color.rgb(251, 64, 64), "비정상 Sell 색상", group="Volume Colors")
+
+// =========================
+// 비정상 거래량 설정
+// =========================
+length     = input.int(20, "비교 캔들 수", minval=1, group="Abnormal Volume")
+multiplier = input.float(1.0, "비정상 배수", minval=0, group="Abnormal Volume")
+
+// =========================
+// 평균선 설정
+// =========================
+showAverageLines = input.bool(true, "평균선 표시", group="Average Lines")
+avgLineLength    = input.int(20, "평균선 봉 수", minval=1, group="Average Lines")
+totalAvgColor    = input.color(color.orange, "전체 주문량 평균선", group="Average Lines")
+
+// =========================
+// 압력 판정 설정 (테이블 2·3행 공용)
+// =========================
+pressureLen = input.int(5, "압력/추진 비교 봉 수 (N)", minval=1, group="압력 판정")
+neutralK    = input.float(1.2, "중립/보통 비율 임계 k", minval=1.0, step=0.05, group="압력 판정")
+
+// =========================
+// 비정상 거래량 계산
+// =========================
+avgVol           = ta.sma(volume, length)
+avgTotalVolume   = ta.sma(volume, avgLineLength)
+abnormal         = volume > avgVol * (1 + multiplier)
+
+// =========================
+// 색상 결정
+// =========================
+buyColor  = abnormal ? abnormalBuyColor : normalBuyColor
+sellColor = abnormal ? abnormalSellColor : normalSellColor
+
+// =========================
+// 볼륨 표시
+// =========================
+plot(volume, style=plot.style_columns, color=sellColor, title="Sell Volume")
+plot(buyVolume, style=plot.style_columns, color=buyColor, title="Buy Volume")
+plot(showAverageLines ? avgTotalVolume : na, title="Total Volume SMA", color=totalAvgColor, linewidth=1)
+
+// =========================
+// 우측 상단 상태판 (매수 신호 신뢰도)
+// =========================
+// 방향은 종가와 봉 중간값(hl2)을 직접 비교한다(나눗셈 부동소수 오차 회피).
+buyDominant   = high != low and close > hl2
+sellDominant  = high != low and close < hl2
+aboveAvg      = volume > avgTotalVolume
+// 평균선 상회(추진력 있음)일 때 압력 방향대로 포지션, 평균선 하회면 중립
+longFavored  = aboveAvg and buyDominant
+shortFavored = aboveAvg and sellDominant
+// 경계 처리: 종가 = 중간값 봉과 고가 = 저가 봉은 방향 정보가 없으므로 거래량과 무관하게 '중립'(롱/숏 대칭).
+posText  = longFavored ? "롱 유리" : shortFavored ? "숏 유리" : "중립"
+posColor = longFavored ? color.new(color.green, 0) : shortFavored ? color.new(color.red, 0) : color.new(color.gray, 40)
+
+// ---- 2행: 압력 방향 (최근 N봉 매수/매도량 합의 비율) ----
+// 전역 스코프에서 series 계산. math.sum은 현재봉을 포함하므로 마지막(형성 중) 봉 값은 틱마다 바뀌고 봉 마감 시 확정(과거 봉은 고정, 미래참조 없음).
+sumBuy  = math.sum(buyVolume, pressureLen)
+sumSell = math.sum(sellVolume, pressureLen)
+maxSum  = math.max(sumBuy, sumSell)
+minSum  = math.min(sumBuy, sumSell)
+// 판정은 나눗셈 없이 곱셈 비교(sumBuy > k·sumSell ⇔ R2 > k 이고 매수 쪽이 큼, 두 합이 모두 0보다 클 때 동치).
+// 한쪽 합만 0이면(일방적 매수/매도) 비율은 inf로 표기하고 방향을 판정한다. 두 합이 모두 0이거나 na면 데이터 없음 → 중립 (-).
+total2  = sumBuy + sumSell
+hasData = not na(total2) and total2 > 0
+p2Buy   = hasData and sumBuy > neutralK * sumSell
+p2Sell  = hasData and sumSell > neutralK * sumBuy
+// (어느 쪽도 k배를 넘지 않으면 아래 삼항의 else = 중립으로 흡수)
+// 표기(소수 1자리). 큰쪽/작은쪽 위치로 방향을 드러냄. 작은 쪽 합이 0이면 inf(∞ 글리프는 테이블 렌더링 미확인이라 ASCII 사용).
+rStr2 = not hasData ? "-" : minSum == 0 ? "inf" : str.tostring(maxSum / minSum, "0.0")
+pressureText = not hasData ? "중립 (-)" : p2Buy ? "매수 (" + rStr2 + " : 1.0)" : p2Sell ? "매도 (1.0 : " + rStr2 + ")" : "중립 (" + rStr2 + " : 1.0)"
+pressureColor = not hasData ? color.new(color.gray, 40) : p2Buy ? color.new(color.green, 0) : p2Sell ? color.new(color.red, 0) : color.new(color.gray, 40)
+
+// ---- 3행: 평균선(SMA) — 최근 N봉 평균 vs 기준 평균(20봉) ----
+recentAvg = ta.sma(volume, pressureLen)   // 최근 N봉 평균(1봉 스케일)
+baseAvg   = avgTotalVolume                 // 기존 ta.sma(volume, avgLineLength) 재사용
+avgValid  = baseAvg > 0                     // 0 나눗셈 가드
+ratio3 = avgValid ? recentAvg / baseAvg : na
+p3Above = avgValid and ratio3 > neutralK
+p3Below = avgValid and ratio3 < 1 / neutralK
+// 표기: 오른쪽 항상 평균선 = 1.0 고정, 왼쪽에 ratio3 원값. 소수 1자리.
+rStr3 = avgValid ? str.tostring(ratio3, "0.0") : "-"
+avgText = not avgValid ? "보통 (-)" : p3Above ? "상회 (" + rStr3 + " : 1.0)" : p3Below ? "하회 (" + rStr3 + " : 1.0)" : "보통 (" + rStr3 + " : 1.0)"
+// 색: 상회=녹, 보통=회, 하회=회 계열(빨강 금지 — 매도 오독 방지, 보통보다 약간 어둡게)
+avgColor = not avgValid ? color.new(color.gray, 50) : p3Above ? color.new(color.green, 30) : p3Below ? color.new(color.gray, 30) : color.new(color.gray, 50)
+
+// (구: 거래량 압력 / 압력 방향 / 평균선(SMA) — 2026-11-21 별도 변경으로 차트 행 제목 단축)
+// 2026-11-30 변경: 거래량 압력 1행 제거 A안 — 표 1행 '압력'(posText/posColor) 출력만 제거해 2행(방향 · SMA).
+// posText · posColor 계산은 위에 그대로 유지한다(삭제 금지). 구 1행 출력:
+//     table.cell(volStatus, 0, 0, "압력", text_color=color.white, bgcolor=color.new(#1B2A4A, 0), text_size=size.small)
+//     table.cell(volStatus, 1, 0, posText, text_color=color.white, bgcolor=posColor, text_size=size.small)
+var table volStatus = table.new(position.top_right, 2, 2, border_width=1, border_color=color.new(color.gray, 50))
+if barstate.islast
+    table.cell(volStatus, 0, 0, "방향", text_color=color.white, text_size=size.small)
+    table.cell(volStatus, 1, 0, pressureText, text_color=color.white, bgcolor=pressureColor, text_size=size.small)
+    table.cell(volStatus, 0, 1, "SMA", text_color=color.white, text_size=size.small)
+    table.cell(volStatus, 1, 1, avgText, text_color=color.white, bgcolor=avgColor, text_size=size.small)

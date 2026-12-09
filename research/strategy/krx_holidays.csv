@@ -1,0 +1,53 @@
+date,reason,source,checked_at
+2025-01-01,"신정 (KRX 공지 미확인 · 법정 공휴일, OHLCV 캐시 휴장 확인)",관공서의 공휴일에 관한 규정 · OHLCV 캐시 대조(2026-11-11 확인),2026-11-11 10:14 KST
+2025-01-27,임시공휴일 (설 연휴),https://www.samsungpop.com/ux/kor/customer/notice/notice/noticeViewContent.do?MenuSeqNo=21925,2026-11-11 10:14 KST
+2025-01-28,설 연휴 (설날 전날),https://www.hankooki.com/news/articleView.html?idxno=227155,2026-11-11 10:14 KST
+2025-01-29,설날,https://www.hankooki.com/news/articleView.html?idxno=227155,2026-11-11 10:14 KST
+2025-01-30,설 연휴 (설날 다음날),https://www.hankooki.com/news/articleView.html?idxno=227155,2026-11-11 10:14 KST
+2025-03-03,삼일절 대체공휴일 (3/1 토요일),https://www.kakaopaysec.com/customer/notice/dynamicBoardPageDetail.do?id=6463,2026-11-11 10:14 KST
+2025-05-01,근로자의 날 (KRX 휴장 발표),https://www.newspim.com/news/view/20250424000279,2026-11-11 10:14 KST
+2025-05-05,어린이날 · 부처님오신날,https://www.kakaopaysec.com/customer/notice/dynamicBoardPageDetail.do?id=6556,2026-11-11 10:14 KST
+2025-05-06,대체공휴일 (5/5 어린이날·부처님오신날 겹침),https://www.kakaopaysec.com/customer/notice/dynamicBoardPageDetail.do?id=6556,2026-11-11 10:14 KST
+2025-06-03,대통령선거 임시공휴일,https://corp.tossinvest.com/ko/post?type=notice&id=14236&category=52,2026-11-11 10:14 KST
+2025-06-06,현충일,https://corp.tossinvest.com/ko/post?type=notice&id=14236&category=52,2026-11-11 10:14 KST
+2025-08-15,"광복절 (KRX 공지 미확인 · 법정 공휴일, OHLCV 캐시 휴장 확인)",관공서의 공휴일에 관한 규정 · OHLCV 캐시 대조(2026-11-11 확인),2026-11-11 10:14 KST
+2025-10-03,개천절,https://www.kakaopaysec.com/customer/notice/dynamicBoardPageDetail.do?id=6789,2026-11-11 10:14 KST
+2025-10-06,추석,https://www.kakaopaysec.com/customer/notice/dynamicBoardPageDetail.do?id=6789,2026-11-11 10:14 KST
+2025-10-07,추석 연휴,https://www.kakaopaysec.com/customer/notice/dynamicBoardPageDetail.do?id=6789,2026-11-11 10:14 KST
+2025-10-08,추석 대체휴무일,https://www.kakaopaysec.com/customer/notice/dynamicBoardPageDetail.do?id=6789,2026-11-11 10:14 KST
+2025-10-09,한글날,https://www.kakaopaysec.com/customer/notice/dynamicBoardPageDetail.do?id=6789,2026-11-11 10:14 KST
+2025-12-25,"성탄절 (KRX 공지 미확인 · 법정 공휴일, OHLCV 캐시 휴장 확인)",관공서의 공휴일에 관한 규정 · OHLCV 캐시 대조(2026-11-11 확인),2026-11-11 10:14 KST
+2025-12-31,연말 휴장일 (KRX 공지),https://www.kbsec.com/go.able?linkcd=s060901010000&seq=10009341&idt=20251222 ; https://www.mt.co.kr/stock/2025/12/18/2025121810595318229,2026-11-11 10:14 KST
+2026-01-01,신정,https://www.kospi24.com/guide/krx-holidays-2026 ; https://www.calendarlabs.com/krx-market-holidays-2026/,2026-11-11 10:14 KST
+2026-02-16,설 연휴 (설날 전날),https://www.kospi24.com/guide/krx-holidays-2026 ; https://www.calendarlabs.com/krx-market-holidays-2026/,2026-11-11 10:14 KST
+2026-02-17,설날,https://www.kospi24.com/guide/krx-holidays-2026 ; https://www.calendarlabs.com/krx-market-holidays-2026/,2026-11-11 10:14 KST
+2026-02-18,설 연휴 (설날 다음날),https://www.kospi24.com/guide/krx-holidays-2026 ; https://www.calendarlabs.com/krx-market-holidays-2026/,2026-11-11 10:14 KST
+2026-03-02,삼일절 대체공휴일 (3/1 일요일),https://www.kospi24.com/guide/krx-holidays-2026 ; https://www.calendarlabs.com/krx-market-holidays-2026/,2026-11-11 10:14 KST
+2026-05-01,근로자의 날 (노동절),https://www.kospi24.com/guide/krx-holidays-2026 ; https://www.calendarlabs.com/krx-market-holidays-2026/,2026-11-11 10:14 KST
+2026-05-05,어린이날,https://www.kospi24.com/guide/krx-holidays-2026 ; https://www.calendarlabs.com/krx-market-holidays-2026/,2026-11-11 10:14 KST
+2026-05-25,부처님오신날 대체공휴일 (5/24 일요일),https://www.kospi24.com/guide/krx-holidays-2026 ; https://www.calendarlabs.com/krx-market-holidays-2026/,2026-11-11 10:14 KST
+2026-06-03,전국동시지방선거 (공휴일 지정 · KRX 휴장 발표 2026-05-19),https://www.mt.co.kr/stock/2026/05/20/2026052010314634386 ; https://www.hankyung.com/article/2026052094456 ; https://imnews.imbc.com/news/2026/econo/article/6823907_36932.html,2026-11-11 10:14 KST
+2026-07-17,제헌절 (공휴일 재지정 · KRX 휴장 발표 2026-05-19),https://www.mt.co.kr/stock/2026/05/20/2026052010314634386 ; https://www.hankyung.com/article/2026052094456 ; https://imnews.imbc.com/news/2026/econo/article/6823907_36932.html,2026-11-11 10:14 KST
+2026-08-17,광복절 대체공휴일 (8/15 토요일),https://www.kospi24.com/guide/krx-holidays-2026 ; https://www.calendarlabs.com/krx-market-holidays-2026/,2026-11-11 10:14 KST
+2026-09-24,추석 연휴 (추석 전날),https://www.kospi24.com/guide/krx-holidays-2026 ; https://www.calendarlabs.com/krx-market-holidays-2026/,2026-11-11 10:14 KST
+2026-09-25,추석,https://www.kospi24.com/guide/krx-holidays-2026 ; https://www.calendarlabs.com/krx-market-holidays-2026/,2026-11-11 10:14 KST
+2026-10-05,개천절 대체공휴일 (10/3 토요일),https://www.kospi24.com/guide/krx-holidays-2026 ; https://www.calendarlabs.com/krx-market-holidays-2026/,2026-11-11 10:14 KST
+2026-10-09,한글날,https://www.kospi24.com/guide/krx-holidays-2026 ; https://www.calendarlabs.com/krx-market-holidays-2026/,2026-11-11 10:14 KST
+2026-12-25,성탄절,https://www.kospi24.com/guide/krx-holidays-2026 ; https://www.calendarlabs.com/krx-market-holidays-2026/,2026-11-11 10:14 KST
+2026-12-31,연말 휴장일 (KRX 연말 휴장 관례 · 2026 공지 기준),https://www.kospi24.com/guide/krx-holidays-2026 ; https://www.calendarlabs.com/krx-market-holidays-2026/,2026-11-11 10:14 KST
+2027-01-01,신정,공식 공지 전 — 공휴일 규정 기준 · 우주항공청 2027년 월력요항(2026-06-29 발표) 2차 출처 https://utilkorea.com/korea/work/korea-public-holidays-2027 ; https://namu.wiki/w/2027%EB%85%84,2026-11-11 10:14 KST
+2027-02-08,"설 연휴 (설날 다음날, 설날 2/7 일요일)",공식 공지 전 — 공휴일 규정 기준 · 우주항공청 2027년 월력요항(2026-06-29 발표) 2차 출처 https://utilkorea.com/korea/work/korea-public-holidays-2027 ; https://namu.wiki/w/2027%EB%85%84 ; https://kholidayz.com/year/2027/seollal,2026-11-11 10:14 KST
+2027-02-09,설날 대체공휴일 (설날 일요일),공식 공지 전 — 공휴일 규정 기준 · 우주항공청 2027년 월력요항(2026-06-29 발표) 2차 출처 https://utilkorea.com/korea/work/korea-public-holidays-2027 ; https://namu.wiki/w/2027%EB%85%84 ; https://kholidayz.com/year/2027/seollal,2026-11-11 10:14 KST
+2027-03-01,삼일절,공식 공지 전 — 공휴일 규정 기준 · 우주항공청 2027년 월력요항(2026-06-29 발표) 2차 출처 https://utilkorea.com/korea/work/korea-public-holidays-2027 ; https://namu.wiki/w/2027%EB%85%84,2026-11-11 10:14 KST
+2027-05-03,"노동절 대체공휴일 (5/1 토요일) · 단일 출처, 확신 중간",공식 공지 전 — 공휴일 규정 기준 · 우주항공청 2027년 월력요항(2026-06-29 발표) 2차 출처 https://utilkorea.com/korea/work/korea-public-holidays-2027 ; https://namu.wiki/w/2027%EB%85%84,2026-11-11 10:14 KST
+2027-05-05,어린이날,공식 공지 전 — 공휴일 규정 기준 · 우주항공청 2027년 월력요항(2026-06-29 발표) 2차 출처 https://utilkorea.com/korea/work/korea-public-holidays-2027 ; https://namu.wiki/w/2027%EB%85%84,2026-11-11 10:14 KST
+2027-05-13,부처님오신날,공식 공지 전 — 공휴일 규정 기준 · 우주항공청 2027년 월력요항(2026-06-29 발표) 2차 출처 https://utilkorea.com/korea/work/korea-public-holidays-2027 ; https://namu.wiki/w/2027%EB%85%84,2026-11-11 10:14 KST
+2027-07-19,제헌절 대체공휴일 (7/17 토요일),공식 공지 전 — 공휴일 규정 기준 · 우주항공청 2027년 월력요항(2026-06-29 발표) 2차 출처 https://utilkorea.com/korea/work/korea-public-holidays-2027 ; https://namu.wiki/w/2027%EB%85%84,2026-11-11 10:14 KST
+2027-08-16,광복절 대체공휴일 (8/15 일요일),공식 공지 전 — 공휴일 규정 기준 · 우주항공청 2027년 월력요항(2026-06-29 발표) 2차 출처 https://utilkorea.com/korea/work/korea-public-holidays-2027 ; https://namu.wiki/w/2027%EB%85%84,2026-11-11 10:14 KST
+2027-09-14,추석 연휴 (추석 전날),공식 공지 전 — 공휴일 규정 기준 · 우주항공청 2027년 월력요항(2026-06-29 발표) 2차 출처 https://utilkorea.com/korea/work/korea-public-holidays-2027 ; https://namu.wiki/w/2027%EB%85%84,2026-11-11 10:14 KST
+2027-09-15,추석,공식 공지 전 — 공휴일 규정 기준 · 우주항공청 2027년 월력요항(2026-06-29 발표) 2차 출처 https://utilkorea.com/korea/work/korea-public-holidays-2027 ; https://namu.wiki/w/2027%EB%85%84,2026-11-11 10:14 KST
+2027-09-16,추석 연휴 (추석 다음날),공식 공지 전 — 공휴일 규정 기준 · 우주항공청 2027년 월력요항(2026-06-29 발표) 2차 출처 https://utilkorea.com/korea/work/korea-public-holidays-2027 ; https://namu.wiki/w/2027%EB%85%84,2026-11-11 10:14 KST
+2027-10-04,개천절 대체공휴일 (10/3 일요일),공식 공지 전 — 공휴일 규정 기준 · 우주항공청 2027년 월력요항(2026-06-29 발표) 2차 출처 https://utilkorea.com/korea/work/korea-public-holidays-2027 ; https://namu.wiki/w/2027%EB%85%84,2026-11-11 10:14 KST
+2027-10-11,한글날 대체공휴일 (10/9 토요일),공식 공지 전 — 공휴일 규정 기준 · 우주항공청 2027년 월력요항(2026-06-29 발표) 2차 출처 https://utilkorea.com/korea/work/korea-public-holidays-2027 ; https://namu.wiki/w/2027%EB%85%84,2026-11-11 10:14 KST
+2027-12-27,성탄절 대체공휴일 (12/25 토요일),공식 공지 전 — 공휴일 규정 기준 · 우주항공청 2027년 월력요항(2026-06-29 발표) 2차 출처 https://utilkorea.com/korea/work/korea-public-holidays-2027 ; https://namu.wiki/w/2027%EB%85%84,2026-11-11 10:14 KST
+2027-12-31,연말 휴장일 (KRX 연말 휴장 관례 · 2027 공식 공지 전),공식 공지 전 — 공휴일 규정 기준 · 우주항공청 2027년 월력요항(2026-06-29 발표) 2차 출처 https://utilkorea.com/korea/work/korea-public-holidays-2027 ; https://namu.wiki/w/2027%EB%85%84,2026-11-11 10:14 KST
